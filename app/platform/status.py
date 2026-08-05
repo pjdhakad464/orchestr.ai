@@ -138,4 +138,7 @@ def integration_ready_panels() -> list[dict]:
          "note": "Pending and in-flight jobs will surface here."},
         {"key": "reports", "title": "Recent reports", "icon": "description",
          "note": "Generated reports will be listed here when reporting is enabled."},
+        {"key": "brandingest", "title": "BrandIngest AI Builder", "icon": "auto_awesome",
+         "note": "Generate BrandIngest workbooks from tickets. Open the "
+                 "<a href='/brandingest' style='color:var(--brand-primary)'>Builder</a> to start."},
     ]

@@ -60,6 +60,10 @@
           <span class="material-symbols-outlined">link</span>
           Title URL Finder
         </a>
+        <a href="/brandingest" class="suite-navbar-link">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          BrandIngest
+        </a>
         <a href="/tools" class="suite-navbar-link">
           <span class="material-symbols-outlined">hub</span>
           Media Tools Hub
@@ -98,6 +102,8 @@
           document.querySelectorAll('.suite-navbar-link[href="/imdb/"]').forEach(el => el.classList.add('active'));
         } else if (path.startsWith('/title-lookup')) {
           document.querySelectorAll('.suite-navbar-link[href="/title-lookup/"]').forEach(el => el.classList.add('active'));
+        } else if (path.startsWith('/brandingest')) {
+          document.querySelectorAll('.suite-navbar-link[href="/brandingest"]').forEach(el => el.classList.add('active'));
         } else {
           document.querySelectorAll('.suite-navbar-link[href="/excel-validator"]').forEach(el => el.classList.add('active'));
         }

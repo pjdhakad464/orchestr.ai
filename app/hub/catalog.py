@@ -10,7 +10,7 @@ from __future__ import annotations
 HUB_BASE = "https://media-tools-hub.onrender.com"
 
 # Order defines the filter-chip order; "All" is prepended in the template.
-CATEGORIES = ["Validation", "Research", "Calendars", "Charts",
+CATEGORIES = ["Validation", "Research", "Ingest", "Calendars", "Charts",
               "Verification", "Box Office"]
 
 TOOLS: list[dict] = [
@@ -20,6 +20,14 @@ TOOLS: list[dict] = [
         "desc": "Validate a workbook against BDR QA rules; failed cells are "
                 "flagged and a summary sheet is added.",
         "keywords": "excel csv workbook qa rules validate metadata",
+    },
+    {
+        "id": "brandingest-builder", "name": "BrandIngest AI Builder",
+        "url": "/brandingest", "icon": "auto_awesome", "category": "Ingest",
+        "external": False,
+        "desc": "Wizard-driven BrandIngest workbook generation with AI-powered "
+                "entity extraction, research, and 41-column schema output.",
+        "keywords": "brandingest bdr ingest builder wizard ai entity research xlsx workbook",
     },
     {
         "id": "title-url", "name": "Title URL Finder", "url": "/title-lookup/",

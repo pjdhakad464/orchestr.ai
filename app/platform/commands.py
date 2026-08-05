@@ -27,6 +27,8 @@ def build_commands() -> list[dict]:
          "href": "/activity", "keywords": "timeline history events recent log"},
         {"group": "Go to", "label": "Media Tools Hub", "icon": "hub",
          "href": "/tools", "keywords": "tools workspace catalog search"},
+        {"group": "Go to", "label": "BrandIngest AI Builder", "icon": "auto_awesome",
+         "href": "/brandingest", "keywords": "brandingest bdr ingest builder wizard ai entity research"},
         {"group": "Go to", "label": "Data Ops Validator", "icon": "shield",
          "href": "/excel-validator", "keywords": "validate workbook qa rules excel"},
         {"group": "Go to", "label": "Documentation", "icon": "menu_book",

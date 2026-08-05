@@ -1,0 +1,112 @@
+<!-- Step 4: Preview + Download -->
+<div class="bi-panel">
+  <div class="bi-panel-head">
+    <h2 class="bi-panel-title">
+      <span class="material-symbols-outlined">preview</span>
+      BrandIngest Preview
+    </h2>
+    <span class="bi-badge bi-badge--{{ 'success' if job.status.value == 'completed' else 'warning' }}">
+      {{ job.status.value|capitalize }}
+    </span>
+  </div>
+
+  {% if job.status.value == 'completed' %}
+  <div class="bi-summary-grid">
+    <div class="bi-summary-card">
+      <div class="bi-summary-val">{{ job.entities|length }}</div>
+      <div class="bi-summary-label">Entities</div>
+    </div>
+    <div class="bi-summary-card">
+      <div class="bi-summary-val">{{ job.entities|selectattr('research_done')|list|length }}</div>
+      <div class="bi-summary-label">Researched</div>
+    </div>
+    <div class="bi-summary-card bi-summary-card--warn">
+      <div class="bi-summary-val">{{ job.entities|selectattr('needs_review')|list|length }}</div>
+      <div class="bi-summary-label">Needs Review</div>
+    </div>
+    <div class="bi-summary-card">
+      <div class="bi-summary-val">41</div>
+      <div class="bi-summary-label">Columns</div>
+    </div>
+  </div>
+
+  <!-- Entity detail cards -->
+  <div class="bi-entity-details">
+    {% for e in job.entities %}
+    <details class="bi-detail-card" {% if loop.first %}open{% endif %}>
+      <summary class="bi-detail-summary">
+        <span class="bi-detail-name">{{ e.name }}</span>
+        <span class="bi-pill bi-pill--type">{{ e.entity_type }}</span>
+        {% if e.needs_review %}
+        <span class="bi-pill bi-pill--warning">Needs review</span>
+        {% else %}
+        <span class="bi-pill bi-pill--completed">Ready</span>
+        {% endif %}
+      </summary>
+      <div class="bi-detail-body">
+        <div class="bi-detail-fields">
+          {% for key, val in e.row.items() if val %}
+          <div class="bi-field-row">
+            <span class="bi-field-key">{{ key }}</span>
+            <span class="bi-field-val">{{ val }}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% if e.review_notes %}
+        <div class="bi-review-notes">
+          <strong>Research needed:</strong>
+          <ul>
+            {% for note in e.review_notes[:5] %}
+            <li>{{ note }}</li>
+            {% endfor %}
+            {% if e.review_notes|length > 5 %}
+            <li class="bi-muted">...and {{ e.review_notes|length - 5 }} more</li>
+            {% endif %}
+          </ul>
+        </div>
+        {% endif %}
+      </div>
+    </details>
+    {% endfor %}
+  </div>
+
+  <div class="bi-download-section">
+    <div class="bi-download-info">
+      <span class="material-symbols-outlined">info</span>
+      Yellow-highlighted cells in the workbook need manual research before ingestion. A Legend sheet with the job summary is included.
+    </div>
+    <div class="bi-actions">
+      <button type="button" class="bi-btn bi-btn--secondary" onclick="location.reload();">
+        <span class="material-symbols-outlined">add</span>
+        New Job
+      </button>
+      <a href="/brandingest/{{ job.job_id }}/download" class="bi-btn bi-btn--primary">
+        <span class="material-symbols-outlined">download</span>
+        Download BrandIngest XLSX
+      </a>
+    </div>
+  </div>
+
+  {% elif job.status.value == 'failed' %}
+  <div class="bi-empty">
+    <span class="material-symbols-outlined">error</span>
+    <h3>Pipeline failed</h3>
+    <p>{{ job.error or 'An unexpected error occurred during processing.' }}</p>
+    <button type="button" class="bi-btn bi-btn--secondary" onclick="location.reload();">
+      <span class="material-symbols-outlined">refresh</span>
+      Start Over
+    </button>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  document.querySelectorAll('.bi-step').forEach(function(s) {
+    s.classList.remove('is-active', 'is-done');
+  });
+  document.querySelector('[data-step="1"]').classList.add('is-done');
+  document.querySelector('[data-step="2"]').classList.add('is-done');
+  document.querySelector('[data-step="3"]').classList.add('is-done');
+  document.querySelector('[data-step="4"]').classList.add('is-done');
+  document.querySelector('[data-step="5"]').classList.add('is-active');
+</script>

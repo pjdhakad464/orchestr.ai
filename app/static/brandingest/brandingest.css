@@ -1,0 +1,276 @@
+/* ============================================================================
+   BRANDINGEST AI BUILDER — wizard-driven BrandIngest workbook generation
+   Consumes the app design tokens (styles.css :root) for automatic light/dark.
+   ============================================================================ */
+
+.bi { max-width: 1080px; margin: 0 auto; padding: 40px 24px 72px; }
+
+/* Header */
+.bi-head { margin-bottom: 28px; }
+.bi-title {
+  font-family: var(--font-heading); font-weight: 800; letter-spacing: -0.02em;
+  font-size: clamp(24px, 3.2vw, 34px); margin: 0; color: var(--text-main);
+  display: flex; align-items: center; gap: 12px;
+}
+.bi-title-icon { font-size: 32px; color: var(--brand-primary); }
+.bi-sub { color: var(--text-muted); margin: 8px 0 0; line-height: 1.6; }
+
+/* ── Wizard step indicator ─────────────────────────────────────────────── */
+.bi-steps {
+  display: flex; align-items: center; gap: 0; margin-bottom: 28px;
+  padding: 16px 20px; background: var(--surface-card);
+  border: 1px solid var(--border-soft); border-radius: var(--radius-lg);
+}
+.bi-step {
+  display: flex; align-items: center; gap: 8px; padding: 6px 12px;
+  border-radius: var(--radius-sm); transition: all 0.2s ease;
+}
+.bi-step-num {
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  font-family: var(--font-heading); font-weight: 700; font-size: 13px;
+  background: rgba(148, 163, 184, 0.15); color: var(--text-muted);
+  border: 2px solid transparent; transition: all 0.25s ease;
+}
+.bi-step-label {
+  font-size: 13px; font-weight: 600; color: var(--text-muted);
+  transition: color 0.25s ease;
+}
+.bi-step.is-active .bi-step-num {
+  background: var(--brand-primary); color: #fff; border-color: var(--brand-primary);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.35);
+}
+.bi-step.is-active .bi-step-label { color: var(--text-main); }
+.bi-step.is-done .bi-step-num {
+  background: var(--color-success); color: #fff; border-color: var(--color-success);
+}
+.bi-step.is-done .bi-step-label { color: var(--color-success); }
+.bi-step-line {
+  flex: 1; height: 2px; background: rgba(148, 163, 184, 0.2); margin: 0 4px;
+}
+
+/* ── Panels ────────────────────────────────────────────────────────────── */
+.bi-panel {
+  background: var(--surface-card); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px;
+}
+.bi-panel--secondary { opacity: 0.85; }
+.bi-panel-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 16px;
+}
+.bi-panel-title {
+  font-family: var(--font-heading); font-weight: 700; font-size: 16px;
+  color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 8px;
+}
+.bi-panel-title .material-symbols-outlined { font-size: 20px; color: var(--brand-primary); }
+
+/* ── Form fields ───────────────────────────────────────────────────────── */
+.bi-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.bi-label {
+  font-size: 12px; font-weight: 700; letter-spacing: 0.04em;
+  text-transform: uppercase; color: var(--text-muted);
+}
+.bi-input, .bi-textarea {
+  font-family: var(--font-body); font-size: 14px; color: var(--text-main);
+  background: rgba(15, 23, 42, 0.3); border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm); padding: 10px 14px; width: 100%;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+:root[data-theme="light"] .bi-input,
+:root[data-theme="light"] .bi-textarea {
+  background: rgba(241, 245, 249, 0.8);
+}
+.bi-input:focus, .bi-textarea:focus {
+  outline: none; border-color: var(--brand-primary);
+  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+.bi-input--short { max-width: 200px; }
+.bi-textarea {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  font-size: 13px; resize: vertical; min-height: 180px;
+}
+.bi-form-row { display: flex; gap: 16px; flex-wrap: wrap; }
+.bi-hint { color: var(--text-muted); font-size: 13px; margin-bottom: 16px; line-height: 1.5; }
+
+/* ── Buttons ───────────────────────────────────────────────────────────── */
+.bi-actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; }
+.bi-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-body); font-size: 14px; font-weight: 600;
+  padding: 10px 20px; border-radius: var(--radius-sm); border: none;
+  cursor: pointer; text-decoration: none;
+  transition: all 0.2s ease;
+}
+.bi-btn .material-symbols-outlined { font-size: 18px; }
+.bi-btn--primary {
+  background: var(--brand-gradient); color: #fff;
+  box-shadow: 0 2px 8px rgba(139, 92, 246, 0.25);
+}
+.bi-btn--primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(139, 92, 246, 0.35);
+}
+.bi-btn--secondary {
+  background: var(--surface-card); color: var(--text-main);
+  border: 1px solid var(--border-soft);
+}
+.bi-btn--secondary:hover { border-color: var(--brand-primary); }
+
+/* ── Badges / Pills ────────────────────────────────────────────────────── */
+.bi-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 12px; font-weight: 600; padding: 4px 12px;
+  border-radius: 999px; background: var(--brand-glow); color: var(--brand-primary);
+}
+.bi-badge--success { background: var(--bg-success); color: var(--color-success); }
+.bi-badge--warning { background: var(--bg-warning); color: var(--color-warning); }
+
+.bi-pill {
+  display: inline-flex; align-items: center; font-size: 11px; font-weight: 600;
+  padding: 3px 10px; border-radius: 999px;
+}
+.bi-pill--type { background: var(--brand-glow); color: var(--brand-primary); }
+.bi-pill--completed { background: var(--bg-success); color: var(--color-success); }
+.bi-pill--warning { background: var(--bg-warning); color: var(--color-warning); }
+.bi-pill--pending { background: rgba(148,163,184,0.12); color: var(--text-muted); }
+.bi-pill--failed { background: var(--bg-danger); color: var(--color-danger); }
+.bi-pill--extracting,
+.bi-pill--researching,
+.bi-pill--classifying,
+.bi-pill--generating { background: var(--brand-glow); color: var(--brand-primary); }
+
+/* ── Entity grid (step 2) ──────────────────────────────────────────────── */
+.bi-entity-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+}
+.bi-entity-card {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px; background: rgba(15, 23, 42, 0.25);
+  border: 1px solid var(--border-soft); border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease;
+}
+:root[data-theme="light"] .bi-entity-card { background: rgba(241, 245, 249, 0.6); }
+.bi-entity-card:hover { border-color: var(--brand-primary); }
+.bi-entity-name { font-weight: 600; font-size: 14px; color: var(--text-main); }
+
+/* ── Metadata bar ──────────────────────────────────────────────────────── */
+.bi-meta-bar {
+  display: flex; gap: 20px; flex-wrap: wrap; padding: 12px 16px;
+  background: rgba(139, 92, 246, 0.06); border-radius: var(--radius-sm);
+  margin-bottom: 16px; font-size: 13px; color: var(--text-muted);
+}
+.bi-meta-item strong { color: var(--text-main); margin-right: 4px; }
+
+/* ── Summary grid (step 4) ─────────────────────────────────────────────── */
+.bi-summary-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+  margin-bottom: 24px;
+}
+.bi-summary-card {
+  text-align: center; padding: 16px; background: rgba(15, 23, 42, 0.2);
+  border: 1px solid var(--border-soft); border-radius: var(--radius-sm);
+}
+:root[data-theme="light"] .bi-summary-card { background: rgba(241, 245, 249, 0.5); }
+.bi-summary-card--warn { border-color: var(--color-warning); }
+.bi-summary-val {
+  font-family: var(--font-heading); font-weight: 700; font-size: 28px;
+  color: var(--text-main); font-variant-numeric: tabular-nums;
+}
+.bi-summary-card--warn .bi-summary-val { color: var(--color-warning); }
+.bi-summary-label { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+/* ── Entity detail cards (step 4) ──────────────────────────────────────── */
+.bi-entity-details { display: flex; flex-direction: column; gap: 12px; margin-bottom: 24px; }
+.bi-detail-card {
+  border: 1px solid var(--border-soft); border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+.bi-detail-summary {
+  display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+  cursor: pointer; font-size: 14px; list-style: none; user-select: none;
+  background: rgba(15, 23, 42, 0.15);
+}
+:root[data-theme="light"] .bi-detail-summary { background: rgba(241, 245, 249, 0.5); }
+.bi-detail-summary::-webkit-details-marker { display: none; }
+.bi-detail-summary::before {
+  content: "chevron_right"; font-family: "Material Symbols Outlined";
+  font-size: 18px; color: var(--text-muted); transition: transform 0.2s ease;
+}
+details[open] .bi-detail-summary::before { transform: rotate(90deg); }
+.bi-detail-name { font-weight: 600; color: var(--text-main); flex: 1; }
+.bi-detail-body { padding: 16px; }
+.bi-detail-fields {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 6px 20px;
+}
+.bi-field-row { display: flex; gap: 8px; font-size: 13px; padding: 4px 0; }
+.bi-field-key {
+  font-weight: 600; color: var(--text-muted); min-width: 160px;
+  font-family: ui-monospace, 'Cascadia Code', monospace; font-size: 12px;
+}
+.bi-field-val { color: var(--text-main); word-break: break-all; }
+
+.bi-review-notes {
+  margin-top: 14px; padding: 12px 16px; background: var(--bg-warning);
+  border-radius: var(--radius-sm); font-size: 13px; color: var(--color-warning);
+}
+.bi-review-notes ul { margin: 6px 0 0; padding-left: 20px; }
+.bi-review-notes li { margin-bottom: 2px; }
+
+/* ── Download section ──────────────────────────────────────────────────── */
+.bi-download-info {
+  display: flex; align-items: flex-start; gap: 10px; padding: 14px 16px;
+  background: rgba(139, 92, 246, 0.06); border-radius: var(--radius-sm);
+  font-size: 13px; color: var(--text-muted); margin-bottom: 8px;
+}
+.bi-download-info .material-symbols-outlined { font-size: 18px; color: var(--brand-primary); flex-shrink: 0; margin-top: 1px; }
+
+/* ── Recent jobs ───────────────────────────────────────────────────────── */
+.bi-jobs { display: flex; flex-direction: column; }
+.bi-job-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--border-soft);
+}
+.bi-job-row:last-child { border-bottom: none; }
+.bi-job-main { display: flex; align-items: center; gap: 12px; font-size: 13px; }
+.bi-job-id { font-family: ui-monospace, monospace; color: var(--text-muted); }
+.bi-job-ticket { color: var(--brand-primary); font-weight: 600; }
+.bi-job-entities { color: var(--text-muted); }
+
+/* ── Empty state ───────────────────────────────────────────────────────── */
+.bi-empty {
+  text-align: center; padding: 40px 20px; color: var(--text-muted);
+}
+.bi-empty .material-symbols-outlined { font-size: 40px; opacity: 0.4; display: block; margin: 0 auto 12px; }
+.bi-empty h3 { color: var(--text-main); font-family: var(--font-heading); font-size: 16px; margin: 0 0 8px; }
+.bi-empty p { margin: 0; font-size: 13px; max-width: 42ch; margin: 0 auto; }
+.bi-empty code { background: rgba(139,92,246,0.1); padding: 2px 6px; border-radius: 4px; font-size: 12px; }
+
+/* ── Loading indicator ─────────────────────────────────────────────────── */
+.bi-loading {
+  display: none; align-items: center; justify-content: center; gap: 12px;
+  padding: 24px; color: var(--text-muted); font-size: 14px;
+}
+.bi-loading.htmx-request { display: flex; }
+.bi-spinner {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 2px solid rgba(139, 92, 246, 0.2);
+  border-top-color: var(--brand-primary);
+  animation: bi-spin 0.7s linear infinite;
+}
+@keyframes bi-spin { to { transform: rotate(360deg); } }
+
+.bi-muted { color: var(--text-muted); font-style: italic; }
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .bi-steps { overflow-x: auto; }
+  .bi-step-label { display: none; }
+  .bi-summary-grid { grid-template-columns: repeat(2, 1fr); }
+  .bi-detail-fields { grid-template-columns: 1fr; }
+  .bi-entity-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .bi { padding: 24px 16px 48px; }
+  .bi-summary-grid { grid-template-columns: 1fr 1fr; }
+}

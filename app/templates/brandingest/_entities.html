@@ -1,0 +1,68 @@
+<!-- Step 2: Extracted entities — review before researching -->
+<div class="bi-panel">
+  <div class="bi-panel-head">
+    <h2 class="bi-panel-title">
+      <span class="material-symbols-outlined">group</span>
+      Extracted Entities
+    </h2>
+    <span class="bi-badge">{{ job.entities|length }} found</span>
+  </div>
+
+  {% if job.ticket_id or job.subject %}
+  <div class="bi-meta-bar">
+    {% if job.ticket_id %}<span class="bi-meta-item"><strong>Ticket:</strong> #{{ job.ticket_id }}</span>{% endif %}
+    {% if job.subject %}<span class="bi-meta-item"><strong>Subject:</strong> {{ job.subject }}</span>{% endif %}
+    {% if job.requester %}<span class="bi-meta-item"><strong>Requester:</strong> {{ job.requester }}</span>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if job.entities %}
+  <div class="bi-entity-grid">
+    {% for e in job.entities %}
+    <div class="bi-entity-card">
+      <div class="bi-entity-name">{{ e.name }}</div>
+      <span class="bi-pill bi-pill--type">{{ e.entity_type }}</span>
+    </div>
+    {% endfor %}
+  </div>
+
+  <p class="bi-hint" style="margin-top: 16px;">
+    Review the extracted entities above. Click <strong>Research All</strong> to run AI-powered research on each entity and populate the BrandIngest fields.
+  </p>
+
+  <div class="bi-actions">
+    <button type="button" class="bi-btn bi-btn--secondary"
+            onclick="document.getElementById('bi-workspace').innerHTML=''; location.reload();">
+      <span class="material-symbols-outlined">arrow_back</span>
+      Start Over
+    </button>
+    <button type="button" class="bi-btn bi-btn--primary"
+            hx-post="/brandingest/{{ job.job_id }}/research"
+            hx-target="#bi-workspace"
+            hx-swap="innerHTML"
+            hx-indicator="#bi-loading"
+            data-bi-step="3">
+      <span class="material-symbols-outlined">science</span>
+      Research All Entities
+    </button>
+  </div>
+  {% else %}
+  <div class="bi-empty">
+    <span class="material-symbols-outlined">search_off</span>
+    <h3>No entities found</h3>
+    <p>Could not extract any entity names from the input. Try listing them as bullet points (e.g. <code>- Entity Name | Type</code>).</p>
+    <button type="button" class="bi-btn bi-btn--secondary" onclick="location.reload();">
+      <span class="material-symbols-outlined">arrow_back</span>
+      Try Again
+    </button>
+  </div>
+  {% endif %}
+</div>
+
+<script>
+  document.querySelectorAll('.bi-step').forEach(function(s) {
+    s.classList.remove('is-active', 'is-done');
+  });
+  document.querySelector('[data-step="1"]').classList.add('is-done');
+  document.querySelector('[data-step="2"]').classList.add('is-active');
+</script>

@@ -42,6 +42,12 @@ from app.hub import CATEGORIES, TOOLS
 from app.docs import DOC_SECTIONS
 from app.tickets import process as process_ticket, get_store
 from app.tickets.models import Status
+from app.services.brandingest_builder import (
+    create_job as create_bi_job,
+    get_job as get_bi_job,
+    list_jobs as list_bi_jobs,
+    run_pipeline as run_bi_pipeline,
+)
 from app.platform import (
     build_commands,
     connected_services,
@@ -871,6 +877,79 @@ async def documentation(request: Request) -> HTMLResponse:
     context = build_template_context(request)
     context["sections"] = DOC_SECTIONS
     return templates.TemplateResponse(request, "docs.html", context)
+
+
+# ----------------------------------------------------------------------- #
+# BrandIngest AI Builder — wizard-driven BrandIngest workbook generation
+# Nothing here executes into ListenFirst; the output is always a human-
+# reviewed XLSX that must be approved before any ingestion.
+# ----------------------------------------------------------------------- #
+@router.get("/brandingest", response_class=HTMLResponse)
+async def brandingest_page(request: Request) -> HTMLResponse:
+    context = build_template_context(request)
+    context["recent_jobs"] = list_bi_jobs(limit=10)
+    return templates.TemplateResponse(request, "brandingest.html", context)
+
+
+@router.post("/brandingest/start", response_class=HTMLResponse)
+async def brandingest_start(
+    request: Request,
+    raw_text: Annotated[str, Form()] = "",
+    ticket_id: Annotated[str, Form()] = "",
+):
+    """Create a BrandIngest job from pasted text, extract entities."""
+    text = raw_text.strip()
+    if not text:
+        return render_partial(request, "_error.html", message="Paste the ticket or entity list to proceed.")
+    if ticket_id.strip():
+        text = f"Ticket #{ticket_id.strip()}\n{text}"
+
+    job = create_bi_job(text)
+    return render_partial(
+        request, "brandingest/_entities.html",
+        job=job,
+    )
+
+
+@router.post("/brandingest/{job_id}/research", response_class=HTMLResponse)
+async def brandingest_research(request: Request, job_id: str):
+    """Run the research + generation pipeline for a job."""
+    job = get_bi_job(job_id)
+    if not job:
+        return render_partial(request, "_error.html", message="Job not found or expired.")
+
+    await run_in_threadpool(run_bi_pipeline, job_id)
+    job = get_bi_job(job_id)
+
+    return render_partial(
+        request, "brandingest/_preview.html",
+        job=job,
+    )
+
+
+@router.get("/brandingest/{job_id}/download")
+async def brandingest_download(job_id: str):
+    """Download the generated BrandIngest XLSX."""
+    job = get_bi_job(job_id)
+    if not job or not job.xlsx_bytes:
+        return HTMLResponse("Job not found or XLSX not yet generated.", status_code=404)
+
+    ticket_part = f"_{job.ticket_id}" if job.ticket_id else ""
+    filename = f"BrandIngest{ticket_part}_{job.job_id[:8]}.xlsx"
+    return StreamingResponse(
+        io.BytesIO(job.xlsx_bytes),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{filename}"'},
+    )
+
+
+@router.get("/brandingest/{job_id}/status")
+async def brandingest_status(job_id: str):
+    """Poll endpoint for job progress (JSON)."""
+    job = get_bi_job(job_id)
+    if not job:
+        return {"status": "not_found"}
+    return job.to_dict()
 
 
 # ----------------------------------------------------------------------- #

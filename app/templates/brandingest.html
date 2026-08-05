@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block title %}BrandIngest AI Builder — OrchestrAI{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="{{ url_for('static', path='/brandingest/brandingest.css') }}?v={{ asset_version | default('1') }}" />
+
+<section class="bi">
+  <header class="bi-head">
+    <div>
+      <h1 class="bi-title">
+        <span class="material-symbols-outlined bi-title-icon">auto_awesome</span>
+        BrandIngest AI Builder
+      </h1>
+      <p class="bi-sub">Extract entities from a ticket, research each one, and generate a QA-ready 41-column BrandIngest workbook. Nothing is ingested without your approval.</p>
+    </div>
+  </header>
+
+  <!-- Wizard steps indicator -->
+  <nav class="bi-steps" aria-label="Wizard progress">
+    <div class="bi-step is-active" data-step="1">
+      <span class="bi-step-num">1</span>
+      <span class="bi-step-label">Input</span>
+    </div>
+    <div class="bi-step-line"></div>
+    <div class="bi-step" data-step="2">
+      <span class="bi-step-num">2</span>
+      <span class="bi-step-label">Entities</span>
+    </div>
+    <div class="bi-step-line"></div>
+    <div class="bi-step" data-step="3">
+      <span class="bi-step-num">3</span>
+      <span class="bi-step-label">Research</span>
+    </div>
+    <div class="bi-step-line"></div>
+    <div class="bi-step" data-step="4">
+      <span class="bi-step-num">4</span>
+      <span class="bi-step-label">Preview</span>
+    </div>
+    <div class="bi-step-line"></div>
+    <div class="bi-step" data-step="5">
+      <span class="bi-step-num">5</span>
+      <span class="bi-step-label">Download</span>
+    </div>
+  </nav>
+
+  <!-- Step 1: Input -->
+  <div class="bi-workspace" id="bi-workspace">
+    <div class="bi-panel">
+      <div class="bi-panel-head">
+        <h2 class="bi-panel-title">
+          <span class="material-symbols-outlined">edit_note</span>
+          Paste Ticket or Entity List
+        </h2>
+      </div>
+      <p class="bi-hint">Paste a Zendesk ticket, a bullet list of entity names, or free-text with the entities to add. The builder will extract each entity and its type.</p>
+
+      <form method="post" action="/brandingest/start"
+            hx-post="/brandingest/start"
+            hx-target="#bi-workspace"
+            hx-swap="innerHTML"
+            hx-indicator="#bi-loading">
+        <div class="bi-form-row">
+          <label class="bi-field">
+            <span class="bi-label">Ticket # (optional)</span>
+            <input type="text" name="ticket_id" placeholder="e.g. 12345" class="bi-input bi-input--short" />
+          </label>
+        </div>
+
+        <label class="bi-field">
+          <span class="bi-label">Ticket text / entity list</span>
+          <textarea name="raw_text" rows="10" required class="bi-textarea"
+            placeholder="Paste the ticket body here, or list entities:&#10;&#10;- Taylor Swift | Talent&#10;- Stranger Things | TV&#10;- Nike | Brand&#10;&#10;Or paste free text with names and the builder will extract them."></textarea>
+        </label>
+
+        <div class="bi-actions">
+          <button type="submit" class="bi-btn bi-btn--primary">
+            <span class="material-symbols-outlined">arrow_forward</span>
+            Extract Entities
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Recent jobs -->
+    {% if recent_jobs %}
+    <div class="bi-panel bi-panel--secondary">
+      <div class="bi-panel-head">
+        <h2 class="bi-panel-title">
+          <span class="material-symbols-outlined">history</span>
+          Recent Jobs
+        </h2>
+      </div>
+      <div class="bi-jobs">
+        {% for j in recent_jobs %}
+        <div class="bi-job-row">
+          <div class="bi-job-main">
+            <span class="bi-job-id">{{ j.job_id[:8] }}</span>
+            {% if j.ticket_id %}<span class="bi-job-ticket">#{{ j.ticket_id }}</span>{% endif %}
+            <span class="bi-job-entities">{{ j.entity_count }} entit{{ 'y' if j.entity_count == 1 else 'ies' }}</span>
+          </div>
+          <span class="bi-pill bi-pill--{{ j.status }}">{{ j.status }}</span>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+  </div>
+
+  <!-- Loading indicator -->
+  <div class="bi-loading" id="bi-loading">
+    <div class="bi-spinner"></div>
+    <span>Processing...</span>
+  </div>
+</section>
+
+<script defer src="{{ url_for('static', path='/brandingest/brandingest.js') }}?v={{ asset_version | default('1') }}"></script>
+{% endblock %}
