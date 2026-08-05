@@ -54,7 +54,7 @@
   }
   .toggle-icon {
     font-size: 1.25rem;
-    color: #94a3b8;
+    color: var(--text-muted);
     transition: transform 0.2s ease;
   }
   .panel-header-active .toggle-icon {
@@ -356,7 +356,7 @@
   }
   .distributor-subtext {
     font-size: 0.75rem;
-    color: #94a3b8;
+    color: var(--text-muted);
     margin-top: 2px;
   }
   .links-stack {
@@ -371,19 +371,19 @@
     transition: color 0.1s ease;
   }
   .task-info-box {
-    background: #f8fafc;
-    border: 1px solid #cbd5e1;
-    border-left: 4px solid #4f46e5;
+    background: var(--surface-card);
+    border: 1px solid var(--border-soft);
+    border-left: 4px solid var(--brand-primary);
     border-radius: 8px;
     padding: 14px 18px;
     margin-bottom: 24px;
     font-size: 0.85rem;
-    color: #475569;
+    color: var(--text-muted);
     box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
   }
   .task-info-box h4 {
     margin: 0 0 6px 0;
-    color: #0f172a;
+    color: var(--text-main);
     font-size: 0.9rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -434,7 +434,7 @@
   }
 </style>
 
-<div class="task-accordion">
+<div class="task-accordion reveal">
   <!-- 1. Billboard Top Artists -->
   <div class="task-card">
     <div class="task-header" id="billboard-header" onclick="togglePanel('billboard')">
@@ -480,7 +480,7 @@
         </div>
 
         {% if billboard_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in billboard_snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -533,22 +533,22 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="billboard-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Rank</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Last Week</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Peak</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Weeks</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Artist Name</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">IMDb nmcode</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">IMDb URL</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">IMDb Primary Profession</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Wikipedia URL</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Gender</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Occupations</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Billboard Artist URL</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Rank</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Last Week</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Peak</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Weeks</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Artist Name</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">IMDb nmcode</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">IMDb URL</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">IMDb Primary Profession</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Wikipedia URL</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Gender</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Occupations</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Billboard Artist URL</th>
               </tr>
             </thead>
             <tbody>
@@ -557,23 +557,23 @@
                   data-title="{{ item.name | lower }}"
                   data-gender="{{ item.gender | lower if item.gender else 'unknown' }}"
                   data-profession="{{ item.profession | lower if item.profession else '' }}">
-                <td style="padding: 12px; font-size: 0.9rem; font-weight: 700; color: #64748b;">#{{ item.rank }}</td>
+                <td style="padding: 12px; font-size: 0.9rem; font-weight: 700; color: var(--text-muted);">#{{ item.rank }}</td>
                 <td style="padding: 12px; font-size: 0.85rem; color: #ef4444; font-weight: 700;">{{ item.last_week or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.peak_position or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.weeks_on_chart or "-" }}</td>
-                <td style="padding: 12px; font-weight: 600; color: #0f172a;">{{ item.name }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.peak_position or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.weeks_on_chart or "-" }}</td>
+                <td style="padding: 12px; font-weight: 600; color: var(--text-main);">{{ item.name }}</td>
                 <td style="padding: 12px; font-size: 0.85rem;">
                   {% if item.imdb_id %}{{ item.imdb_id }}{% else %}-{% endif %}
                 </td>
                 <td style="padding: 12px;">
                   {% if item.imdb_url %}
-                  <a href="{{ item.imdb_url }}" target="_blank" rel="noreferrer" style="color: #4f46e5; font-size: 0.85rem; font-weight: 600; text-decoration: none;">IMDb</a>
+                  <a href="{{ item.imdb_url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary); font-size: 0.85rem; font-weight: 600; text-decoration: none;">IMDb</a>
                   {% else %}-{% endif %}
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.imdb_primary_profession or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.imdb_primary_profession or "-" }}</td>
                 <td style="padding: 12px;">
                   {% if item.wikipedia_url %}
-                  <a href="{{ item.wikipedia_url }}" target="_blank" rel="noreferrer" style="color: #4f46e5; font-size: 0.85rem; font-weight: 600; text-decoration: none;">Wikipedia</a>
+                  <a href="{{ item.wikipedia_url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Wikipedia</a>
                   {% else %}-{% endif %}
                 </td>
                 <td style="padding: 12px;">
@@ -581,10 +581,10 @@
                     {{ item.gender | title if item.gender else "Unknown" }}
                   </span>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.profession or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.profession or "-" }}</td>
                 <td style="padding: 12px;">
                   {% if item.billboard_url %}
-                  <a href="{{ item.billboard_url }}" target="_blank" rel="noreferrer" style="color: #4f46e5; font-size: 0.85rem; font-weight: 600; text-decoration: none;">Billboard</a>
+                  <a href="{{ item.billboard_url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary); font-size: 0.85rem; font-weight: 600; text-decoration: none;">Billboard</a>
                   {% else %}-{% endif %}
                 </td>
               </tr>
@@ -641,7 +641,7 @@
         </div>
         
         {% if box_office_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in box_office_snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -722,18 +722,18 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="review_release-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Distributor</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Genre</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Scale</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Cast</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Runtime</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">BOM / IMDb / IMDbPro</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Distributor</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Genre</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Scale</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Cast</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Runtime</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">BOM / IMDb / IMDbPro</th>
               </tr>
             </thead>
             <tbody>
@@ -745,7 +745,7 @@
                   data-type="{{ item.release_notes | lower if item.release_notes else '' }}"
                   data-distributor="{{ item.distributor | lower if item.distributor else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date }}
                 </td>
                 <td style="padding: 12px;">
@@ -753,7 +753,7 @@
                     {% if item.imdb_id %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_id }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -762,12 +762,12 @@
                         imdb: {{ item.imdb_id }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">
                   <div class="distributor-bold">{{ item.distributor or "-" }}</div>
                 </td>
                 <td style="padding: 12px;">
@@ -792,16 +792,16 @@
                   -
                   {% endif %}
                 </td>
-                <td style="padding: 12px; font-size: 0.8rem; color: #475569; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.cast }}">
+                <td style="padding: 12px; font-size: 0.8rem; color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.cast }}">
                   {{ item.cast or "-" }}
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap;">
                   {{ item.runtime or "-" }}
                 </td>
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.url %}
-                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">BOM</a>
+                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">BOM</a>
                     {% endif %}
                     {% if item.imdb_id %}
                     <a href="https://www.imdb.com/title/{{ item.imdb_id }}/" target="_blank" rel="noreferrer" style="color: #eab308;">IMDb</a>
@@ -846,7 +846,7 @@
         <input type="hidden" name="custom_start_date" id="upcoming-start-hidden" value="" />
         <input type="hidden" name="custom_end_date" id="upcoming-end-hidden" value="" />
         <div style="margin-bottom: 16px;">
-          <div style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; margin-bottom: 8px;">Quick Presets</div>
+          <div style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; margin-bottom: 8px;">Quick Presets</div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="preset-btn active" id="preset-6m" onclick="setPreset(6)">Next 6 months</button>
             <button type="button" class="preset-btn" id="preset-12m" onclick="setPreset(12)">Next 12 months</button>
@@ -857,12 +857,12 @@
         <div id="upcoming-custom-dates" style="display: none; margin-bottom: 16px;">
           <div style="display: flex; gap: 12px; flex-wrap: wrap;">
             <label style="flex: 1; min-width: 160px;">
-              <span style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; display: block; margin-bottom: 6px;">Start Date</span>
-              <input type="date" id="upcoming-start-date-picker" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;" oninput="syncCustomDates()" />
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 6px;">Start Date</span>
+              <input type="date" id="upcoming-start-date-picker" style="width: 100%; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 0.9rem;" oninput="syncCustomDates()" />
             </label>
             <label style="flex: 1; min-width: 160px;">
-              <span style="font-size: 0.8rem; font-weight: 700; color: #475569; text-transform: uppercase; display: block; margin-bottom: 6px;">End Date</span>
-              <input type="date" id="upcoming-end-date-picker" style="width: 100%; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.9rem;" oninput="syncCustomDates()" />
+              <span style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; display: block; margin-bottom: 6px;">End Date</span>
+              <input type="date" id="upcoming-end-date-picker" style="width: 100%; padding: 8px 12px; border: 1px solid var(--border-soft); border-radius: 8px; font-size: 0.9rem;" oninput="syncCustomDates()" />
             </label>
           </div>
         </div>
@@ -886,7 +886,7 @@
           <p class="meta">Generated: {{ box_office_snapshot.generated_at.strftime("%d %b %Y, %I:%M %p") }}</p>
         </div>
         {% if box_office_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in box_office_snapshot.notes %}<p style="margin: 4px 0;">{{ note }}</p>{% endfor %}
         </div>
         {% endif %}
@@ -911,10 +911,10 @@
             {% endif %}
           </div>
         </div>
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="upcoming_releases-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
                 <th style="padding:12px;font-weight:700;text-align:left;font-size:0.8rem;text-transform:uppercase;color:#475569;">Release date</th>
                 <th style="padding:12px;font-weight:700;text-align:left;font-size:0.8rem;text-transform:uppercase;color:#475569;">Movie and IMDb</th>
                 <th style="padding:12px;font-weight:700;text-align:left;font-size:0.8rem;text-transform:uppercase;color:#475569;">Distributor / Network</th>
@@ -1020,7 +1020,7 @@
         </div>
         
         {% if box_office_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in box_office_snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -1101,18 +1101,18 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="box_office-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Distributor</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Genre</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Scale</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Cast</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Runtime</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">BOM / IMDb / IMDbPro</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Distributor</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Genre</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Scale</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Cast</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Runtime</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">BOM / IMDb / IMDbPro</th>
               </tr>
             </thead>
             <tbody>
@@ -1124,7 +1124,7 @@
                   data-type="{{ item.release_notes | lower if item.release_notes else '' }}"
                   data-distributor="{{ item.distributor | lower if item.distributor else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date }}
                 </td>
                 <td style="padding: 12px;">
@@ -1132,7 +1132,7 @@
                     {% if item.imdb_id %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_id }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -1141,12 +1141,12 @@
                         imdb: {{ item.imdb_id }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">
                   <div class="distributor-bold">{{ item.distributor or "-" }}</div>
                 </td>
                 <td style="padding: 12px;">
@@ -1171,16 +1171,16 @@
                   -
                   {% endif %}
                 </td>
-                <td style="padding: 12px; font-size: 0.8rem; color: #475569; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.cast }}">
+                <td style="padding: 12px; font-size: 0.8rem; color: var(--text-muted); max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="{{ item.cast }}">
                   {{ item.cast or "-" }}
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted); white-space: nowrap;">
                   {{ item.runtime or "-" }}
                 </td>
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.url %}
-                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">BOM</a>
+                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">BOM</a>
                     {% endif %}
                     {% if item.imdb_id %}
                     <a href="https://www.imdb.com/title/{{ item.imdb_id }}/" target="_blank" rel="noreferrer" style="color: #eab308;">IMDb</a>
@@ -1235,11 +1235,11 @@
           <label>Custom Date Filter (Optional)</label>
           <div class="date-input-grid" style="display: flex; gap: 12px;">
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">Start Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Start Date</span>
               <input type="date" name="custom_start_date" value="{{ selected_tv_imdb_start_date }}" />
             </label>
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">End Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">End Date</span>
               <input type="date" name="custom_end_date" value="{{ selected_tv_imdb_end_date }}" />
             </label>
           </div>
@@ -1266,7 +1266,7 @@
         </div>
         
         {% if tv_imdb_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in tv_imdb_snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -1331,18 +1331,18 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table tv-imdb-table" id="tv_metadata-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Network / Distributor <span style="display:none;">network_distributor</span></th>
-                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Latest Season</th>
-                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Episodes In Season <span style="display:none;">latest_season_episode_count</span></th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Air Dates</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Status</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Links</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Network / Distributor <span style="display:none;">network_distributor</span></th>
+                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Latest Season</th>
+                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Episodes In Season <span style="display:none;">latest_season_episode_count</span></th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Air Dates</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Status</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Links</th>
               </tr>
             </thead>
             <tbody>
@@ -1352,7 +1352,7 @@
                   data-status="{{ item.imdb_match_status }}"
                   data-network="{{ item.network_distributor | lower if item.network_distributor else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date.split('-')|reverse|join('-') if (item.release_date and '-' in item.release_date) else (item.release_date or "-") }}
                 </td>
                 <td style="padding: 12px;">
@@ -1360,7 +1360,7 @@
                     {% if item.imdb_id %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_id }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -1369,19 +1369,19 @@
                         imdb: {{ item.imdb_id }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">{{ item.network_distributor or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; font-weight: bold; color: #0f172a; text-align: center;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">{{ item.network_distributor or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; font-weight: bold; color: var(--text-main); text-align: center;">
                   {{ item.latest_season_number if item.latest_season_number is not none else "-" }}
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; font-weight: bold; color: #0f172a; text-align: center;">
+                <td style="padding: 12px; font-size: 0.85rem; font-weight: bold; color: var(--text-main); text-align: center;">
                   {{ item.latest_season_episode_count if item.latest_season_episode_count is not none else "-" }}
                 </td>
-                <td style="padding: 12px; font-size: 0.8rem; color: #475569;">
+                <td style="padding: 12px; font-size: 0.8rem; color: var(--text-muted);">
                   {% if item.latest_season_start_date or item.latest_season_end_date %}
                   <div style="white-space: nowrap;">Start: {{ item.latest_season_start_date.split('-')|reverse|join('-') if (item.latest_season_start_date and '-' in item.latest_season_start_date) else (item.latest_season_start_date or "?") }}</div>
                   <div style="white-space: nowrap;">End: {{ item.latest_season_end_date.split('-')|reverse|join('-') if (item.latest_season_end_date and '-' in item.latest_season_end_date) else (item.latest_season_end_date or "?") }}</div>
@@ -1401,7 +1401,7 @@
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.metacritic_url %}
-                    <a href="{{ item.metacritic_url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">Metacritic</a>
+                    <a href="{{ item.metacritic_url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">Metacritic</a>
                     {% endif %}
                     {% if item.imdb_id %}
                     <a href="https://www.imdb.com/title/{{ item.imdb_id }}/" target="_blank" rel="noreferrer" style="color: #eab308;">IMDb</a>
@@ -1447,11 +1447,11 @@
           <label>Custom Date Filter (Optional)</label>
           <div class="date-input-grid" style="display: flex; gap: 12px;">
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">Start Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Start Date</span>
               <input type="date" name="custom_start_date" value="{{ selected_calendar_start_date }}" />
             </label>
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">End Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">End Date</span>
               <input type="date" name="custom_end_date" value="{{ selected_calendar_end_date }}" />
             </label>
           </div>
@@ -1478,7 +1478,7 @@
         </div>
         
         {% if snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -1542,17 +1542,17 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="film_adding-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Provider / Platform</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Availability</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Group / Category</th>
-                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Metascore</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Links</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Provider / Platform</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Availability</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Group / Category</th>
+                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Metascore</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Links</th>
               </tr>
             </thead>
             <tbody>
@@ -1563,7 +1563,7 @@
                   data-availability="{{ item.availability | lower if item.availability else '' }}"
                   data-group="{{ item.group_label | lower if item.group_label else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date.split('-')|reverse|join('-') if (item.release_date and '-' in item.release_date) else (item.release_date or "-") }}
                 </td>
                 <td style="padding: 12px;">
@@ -1571,7 +1571,7 @@
                     {% if item.imdb_id %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_id }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -1580,17 +1580,17 @@
                         imdb: {{ item.imdb_id }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">{{ item.provider or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.availability or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #64748b;">{{ item.group_label }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">{{ item.provider or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.availability or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.group_label }}</td>
                 <td style="padding: 12px; text-align: center;">
                   {% if item.metascore is not none %}
-                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: #4f46e5; font-weight: 700;">{{ item.metascore }}</span>
+                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: var(--brand-primary); font-weight: 700;">{{ item.metascore }}</span>
                   {% else %}
                   -
                   {% endif %}
@@ -1598,7 +1598,7 @@
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.url %}
-                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">Metacritic</a>
+                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">Metacritic</a>
                     {% endif %}
                     {% if item.imdb_id %}
                     <a href="https://www.imdb.com/title/{{ item.imdb_id }}/" target="_blank" rel="noreferrer" style="color: #eab308;">IMDb</a>
@@ -1644,11 +1644,11 @@
           <label>Custom Date Filter (Optional)</label>
           <div class="date-input-grid" style="display: flex; gap: 12px;">
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">Start Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Start Date</span>
               <input type="date" name="custom_start_date" value="{{ selected_calendar_start_date }}" />
             </label>
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">End Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">End Date</span>
               <input type="date" name="custom_end_date" value="{{ selected_calendar_end_date }}" />
             </label>
           </div>
@@ -1675,7 +1675,7 @@
         </div>
         
         {% if snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -1739,17 +1739,17 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="calendar_scrape-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Provider / Platform</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Availability</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Group / Category</th>
-                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Metascore</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Links</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Provider / Platform</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Availability</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Group / Category</th>
+                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Metascore</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Links</th>
               </tr>
             </thead>
             <tbody>
@@ -1760,7 +1760,7 @@
                   data-availability="{{ item.availability | lower if item.availability else '' }}"
                   data-group="{{ item.group_label | lower if item.group_label else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date.split('-')|reverse|join('-') if (item.release_date and '-' in item.release_date) else (item.release_date or "-") }}
                 </td>
                 <td style="padding: 12px;">
@@ -1768,7 +1768,7 @@
                     {% if item.imdb_id %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_id }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -1777,17 +1777,17 @@
                         imdb: {{ item.imdb_id }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">{{ item.provider or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.availability or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #64748b;">{{ item.group_label }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">{{ item.provider or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.availability or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.group_label }}</td>
                 <td style="padding: 12px; text-align: center;">
                   {% if item.metascore is not none %}
-                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: #4f46e5; font-weight: 700;">{{ item.metascore }}</span>
+                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: var(--brand-primary); font-weight: 700;">{{ item.metascore }}</span>
                   {% else %}
                   -
                   {% endif %}
@@ -1795,7 +1795,7 @@
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.url %}
-                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">Metacritic</a>
+                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">Metacritic</a>
                     {% endif %}
                     {% if item.imdb_id %}
                     <a href="https://www.imdb.com/title/{{ item.imdb_id }}/" target="_blank" rel="noreferrer" style="color: #eab308;">IMDb</a>
@@ -1857,7 +1857,7 @@
         </div>
         
         {% if tv_classification_snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in tv_classification_snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -1929,17 +1929,17 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table tv-classification-table" id="tv_adding-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title / IMDb ID</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Network</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Daypart</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Program Type</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Language Type</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Genres</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title / IMDb ID</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Network</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Daypart</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Program Type</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Language Type</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Genres</th>
               </tr>
             </thead>
             <tbody>
@@ -1950,7 +1950,7 @@
                   data-lang="{{ item.language_type | lower }}"
                   data-network="{{ item.network | lower if item.network else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date.split('-')|reverse|join('-') if (item.release_date and '-' in item.release_date) else (item.release_date or "-") }}
                 </td>
                 <td style="padding: 12px;">
@@ -1958,7 +1958,7 @@
                     {% if item.imdb_ttcode %}
                     <img class="movie-poster-thumb" src="/calendar/api/poster/{{ item.imdb_ttcode }}" alt="Poster" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 24 34\' width=\'48\' height=\'72\'><rect width=\'100%\' height=\'100%\' fill=\'%23f1f5f9\'/><text x=\'50%\' y=\'50%\' dominant-baseline=\'middle\' text-anchor=\'middle\' font-size=\'14\' fill=\'%2394a3b8\'>🎬</text></svg>'" />
                     {% else %}
-                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: #f1f5f9; color: #94a3b8; font-size: 1.2rem;">🎬</div>
+                    <div class="movie-poster-thumb" style="display: flex; align-items: center; justify-content: center; background: var(--surface-card); color: var(--text-muted); font-size: 1.2rem;">🎬</div>
                     {% endif %}
                     <div class="movie-title-info">
                       <span class="movie-title-bold">{{ item.title }}</span>
@@ -1967,13 +1967,13 @@
                         imdb: {{ item.imdb_ttcode }}
                       </a>
                       {% else %}
-                      <span style="font-size: 0.75rem; color: #94a3b8;">no imdb resolved</span>
+                      <span style="font-size: 0.75rem; color: var(--text-muted);">no imdb resolved</span>
                       {% endif %}
                     </div>
                   </div>
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">{{ item.network or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.daypart or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">{{ item.network or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.daypart or "-" }}</td>
                 <td style="padding: 12px;">
                   {% if 'series' in item.program_type.lower() and 'mini' not in item.program_type.lower() %}
                   <span class="badge-pill badge-scale-wide" style="font-size: 0.65rem;">Series</span>
@@ -1983,7 +1983,7 @@
                   <span class="badge-pill badge-scale-other" style="font-size: 0.65rem;">{{ item.program_type.replace('Program Type - ', '') }}</span>
                   {% endif %}
                 </td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.language_type.replace('Language Type - ', '') or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.language_type.replace('Language Type - ', '') or "-" }}</td>
                 <td style="padding: 12px;">
                   <div style="display: flex; flex-wrap: wrap; gap: 4px; max-width: 180px;">
                     {% if item.genre_1 %}<span class="genre-tag">{{ item.genre_1 }}</span>{% endif %}
@@ -2028,11 +2028,11 @@
           <label>Custom Date Filter (Optional)</label>
           <div class="date-input-grid" style="display: flex; gap: 12px;">
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">Start Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Start Date</span>
               <input type="date" name="custom_start_date" value="{{ selected_calendar_start_date }}" />
             </label>
             <label style="flex: 1;">
-              <span style="font-size: 0.8rem; color: #64748b;">End Date</span>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">End Date</span>
               <input type="date" name="custom_end_date" value="{{ selected_calendar_end_date }}" />
             </label>
           </div>
@@ -2059,7 +2059,7 @@
         </div>
         
         {% if snapshot.notes %}
-        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: #f8fafc; border-left: 4px solid #cbd5e1; border-radius: 4px; font-size: 0.85rem; color: #475569;">
+        <div class="notes-panel" style="margin-top: 12px; margin-bottom: 16px; padding: 12px; background-color: var(--surface-card); border-left: 4px solid var(--border-soft); border-radius: 4px; font-size: 0.85rem; color: var(--text-muted);">
           {% for note in snapshot.notes %}
           <p style="margin: 4px 0;">{{ note }}</p>
           {% endfor %}
@@ -2123,17 +2123,17 @@
           </div>
         </div>
 
-        <div class="table-shell" style="overflow-x: auto; border: 1px solid rgba(15, 23, 42, 0.08); border-radius: 12px;">
+        <div class="table-shell" style="overflow-x: auto; border: 1px solid var(--border-soft); border-radius: 12px;">
           <table class="results-table" id="brand_review-results-table" style="width: 100%; border-collapse: collapse;">
             <thead>
-              <tr style="background: #f8fafc; border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Release Date</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Title</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Platform</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Availability</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Group / Category</th>
-                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Metascore</th>
-                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: #475569;">Links</th>
+              <tr style="background: var(--surface-card); border-bottom: 1px solid rgba(15, 23, 42, 0.08);">
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Release Date</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Title</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Platform</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Availability</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Group / Category</th>
+                <th style="padding: 12px; font-weight: 700; text-align: center; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Metascore</th>
+                <th style="padding: 12px; font-weight: 700; text-align: left; font-size: 0.8rem; text-transform: uppercase; color: var(--text-muted);">Links</th>
               </tr>
             </thead>
             <tbody>
@@ -2144,16 +2144,16 @@
                   data-availability="{{ item.availability | lower if item.availability else '' }}"
                   data-group="{{ item.group_label | lower if item.group_label else '' }}"
                   data-date="{{ item.release_date }}">
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155; font-weight: 500; white-space: nowrap;">
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main); font-weight: 500; white-space: nowrap;">
                   {{ item.release_date.split('-')|reverse|join('-') if (item.release_date and '-' in item.release_date) else (item.release_date or "-") }}
                 </td>
-                <td style="padding: 12px; font-weight: 700; color: #0f172a;">{{ item.title }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #334155;">{{ item.provider or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #475569;">{{ item.availability or "-" }}</td>
-                <td style="padding: 12px; font-size: 0.85rem; color: #64748b;">{{ item.group_label }}</td>
+                <td style="padding: 12px; font-weight: 700; color: var(--text-main);">{{ item.title }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-main);">{{ item.provider or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.availability or "-" }}</td>
+                <td style="padding: 12px; font-size: 0.85rem; color: var(--text-muted);">{{ item.group_label }}</td>
                 <td style="padding: 12px; text-align: center;">
                   {% if item.metascore is not none %}
-                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: #4f46e5; font-weight: 700;">{{ item.metascore }}</span>
+                  <span class="badge-pill badge-scale-wide" style="background: rgba(99, 102, 241, 0.15); color: var(--brand-primary); font-weight: 700;">{{ item.metascore }}</span>
                   {% else %}
                   -
                   {% endif %}
@@ -2161,7 +2161,7 @@
                 <td style="padding: 12px;">
                   <div class="links-stack">
                     {% if item.url %}
-                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: #4f46e5;">Metacritic</a>
+                    <a href="{{ item.url }}" target="_blank" rel="noreferrer" style="color: var(--brand-primary);">Metacritic</a>
                     {% endif %}
                   </div>
                 </td>

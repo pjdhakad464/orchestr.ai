@@ -3,13 +3,26 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      /* No-flash theme apply: set before stylesheets paint. Dark is default. */
+      (function () {
+        try {
+          var t = localStorage.getItem("orchestrai-theme") || "dark";
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) { document.documentElement.setAttribute("data-theme", "dark"); }
+      })();
+    </script>
     <title>{% block title %}Asana LF Automation Tasks{% endblock %}</title>
+    <meta name="description" content="OrchestrAI intelligently coordinates workflows, metadata, automation, and operations for data ops teams." />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=swap" />
     <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}?v={{ asset_version | default('1') }}" />
     <link rel="stylesheet" href="{{ url_for('static', path='/design-system.css') }}?v={{ asset_version | default('1') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', path='/platform/cmdk.css') }}?v={{ asset_version | default('1') }}" />
+    <script defer src="https://unpkg.com/htmx.org@1.9.12"></script>
+    <script defer src="{{ url_for('static', path='/htmx-fallback.js') }}?v={{ asset_version | default('1') }}"></script>
   </head>
   <body>
     <!-- Top Navigation Bar -->
@@ -19,9 +32,21 @@
         OrchestrAI
       </a>
       <div class="suite-navbar-links">
-        <a href="/" class="suite-navbar-link">
+        <a href="/dashboard" class="suite-navbar-link">
+          <span class="material-symbols-outlined">dashboard</span>
+          Dashboard
+        </a>
+        <a href="/excel-validator" class="suite-navbar-link">
           <span class="material-symbols-outlined">shield</span>
           Data Ops Validator
+        </a>
+        <a href="/approvals" class="suite-navbar-link">
+          <span class="material-symbols-outlined">inbox</span>
+          Approvals
+        </a>
+        <a href="/activity" class="suite-navbar-link">
+          <span class="material-symbols-outlined">timeline</span>
+          Activity
         </a>
         <a href="/calendar/" class="suite-navbar-link">
           <span class="material-symbols-outlined">event_note</span>
@@ -35,18 +60,38 @@
           <span class="material-symbols-outlined">link</span>
           Title URL Finder
         </a>
+        <a href="/brandingest" class="suite-navbar-link">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          BrandIngest
+        </a>
+        <a href="/tools" class="suite-navbar-link">
+          <span class="material-symbols-outlined">hub</span>
+          Media Tools Hub
+        </a>
+        <a href="/guide" class="suite-navbar-link">
+          <span class="material-symbols-outlined">menu_book</span>
+          Docs
+        </a>
+        <button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Open command palette">
+          <span class="material-symbols-outlined">search</span>
+          <span class="cmdk-trigger-kbd"><kbd>⌘</kbd><kbd>K</kbd></span>
+        </button>
+        <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle light or dark theme" title="Toggle theme">
+          <span class="material-symbols-outlined icon-dark">dark_mode</span>
+          <span class="material-symbols-outlined icon-light">light_mode</span>
+        </button>
       </div>
     </nav>
 
     <!-- Page Content Wrapper -->
     <div class="page-shell">
-      <header class="hero-split-container">
+      <header class="hero-split-container reveal">
         <div class="hero-split-left">
           <span class="eyebrow" style="display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px; border-radius: 999px; background: rgba(139, 92, 246, 0.06); border: 1px solid rgba(139, 92, 246, 0.12); margin-bottom: 16px; font-weight: 700; color: var(--brand-primary); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; font-family: 'Inter', sans-serif;">
             <span class="material-symbols-outlined" style="font-size: 14px; color: var(--brand-primary);">auto_awesome</span>
             Workflow Orchestration
           </span>
-          <h1 style="font-family: 'Outfit', sans-serif; font-weight: 900; color: var(--text-main); margin-top: 0;">Asana LF Automation Tasks</h1>
+          <h1 style="font-family: 'Outfit', sans-serif; font-weight: 900; color: var(--text-main); margin-top: 0;">Asana LF <span class="gradient-text">Automation Tasks</span></h1>
           <p class="hero-text" style="font-family: 'Inter', sans-serif; color: var(--text-muted);">Run scheduled automation tasks, fetch fresh releases, and export reports.</p>
         </div>
         <div class="webgl-hero-container"></div>
@@ -57,22 +102,47 @@
     <!-- Active Navbar Highlight Script -->
     <script>
       (function() {
-        const path = window.location.pathname;
-        document.querySelectorAll('.suite-navbar-link').forEach(link => {
+        var path = window.location.pathname;
+        document.querySelectorAll('.suite-navbar-link').forEach(function (link) {
           link.classList.remove('active');
         });
-        if (path.startsWith('/calendar')) {
-          document.querySelectorAll('.suite-navbar-link[href="/calendar/"]').forEach(el => el.classList.add('active'));
-        } else if (path.startsWith('/imdb')) {
-          document.querySelectorAll('.suite-navbar-link[href="/imdb/"]').forEach(el => el.classList.add('active'));
-        } else if (path.startsWith('/title-lookup')) {
-          document.querySelectorAll('.suite-navbar-link[href="/title-lookup/"]').forEach(el => el.classList.add('active'));
-        } else {
-          document.querySelectorAll('.suite-navbar-link[href="/"]').forEach(el => el.classList.add('active'));
+        var map = [
+          ['/dashboard', '/dashboard'],
+          ['/excel-validator', '/excel-validator'],
+          ['/approvals', '/approvals'],
+          ['/activity', '/activity'],
+          ['/calendar', '/calendar/'],
+          ['/imdb', '/imdb/'],
+          ['/title-lookup', '/title-lookup/'],
+          ['/brandingest', '/brandingest'],
+          ['/tools', '/tools'],
+          ['/guide', '/guide']
+        ];
+        for (var i = 0; i < map.length; i++) {
+          if (path.startsWith(map[i][0])) {
+            document.querySelectorAll('.suite-navbar-link[href="' + map[i][1] + '"]').forEach(function (el) { el.classList.add('active'); });
+            return;
+          }
         }
       })();
     </script>
-    <!-- Three.js and WebGL Script -->
+    <!-- Scroll Reveal Observer -->
+    <script>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+      })();
+    </script>
     <script defer src="{{ url_for('static', path='/three-graphic.js') }}?v={{ asset_version | default('1') }}"></script>
+    <script defer src="{{ url_for('static', path='/theme.js') }}?v={{ asset_version | default('1') }}"></script>
+    <script defer src="{{ url_for('static', path='/platform/cmdk.js') }}?v={{ asset_version | default('1') }}"></script>
   </body>
 </html>
