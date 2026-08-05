@@ -4,9 +4,9 @@
 <link rel="stylesheet" href="{{ url_for('static', path='/hub/hub.css') }}?v={{ asset_version | default('1') }}" />
 
 <section class="hub" data-hub>
-  <header class="hub-head">
+  <header class="hub-head reveal">
     <div>
-      <h1 class="hub-title">Media Tools Hub</h1>
+      <h1 class="hub-title">Media Tools <span class="gradient-text">Hub</span></h1>
       <p class="hub-sub">Every data-ops tool in one workspace. Search, filter, and star the ones you use most.</p>
     </div>
     <label class="hub-search">
@@ -15,7 +15,7 @@
     </label>
   </header>
 
-  <nav class="hub-filters" aria-label="Filter tools by category">
+  <nav class="hub-filters reveal reveal-delay-1" aria-label="Filter tools by category">
     <button type="button" class="hub-chip is-active" data-cat="all">All</button>
     {% for cat in categories %}
     <button type="button" class="hub-chip" data-cat="{{ cat }}">{{ cat }}</button>
@@ -34,7 +34,7 @@
     <div class="hub-grid" id="hub-favorites"></div>
   </section>
 
-  <section class="hub-shelf">
+  <section class="hub-shelf reveal reveal-delay-2">
     <h2 class="hub-shelf-title" id="hub-all-title">All tools</h2>
     <div class="hub-grid" id="hub-all">
       {% for t in tools %}

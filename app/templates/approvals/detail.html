@@ -3,7 +3,7 @@
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', path='/platform/approvals.css') }}?v={{ asset_version | default('1') }}" />
 <section class="ap">
-  <header class="ap-head">
+  <header class="ap-head reveal">
     <div>
       <h1 class="ap-title">{{ t.subject or (t.request_type ~ ' request') }}</h1>
       <p class="ap-sub">{% if t.ticket_id %}Ticket #{{ t.ticket_id }} · {% endif %}{{ t.client }} · prepared {{ t.created_at.strftime('%b %d, %H:%M') }} UTC</p>
@@ -11,7 +11,7 @@
     <a class="ap-btn ghost" href="/approvals"><span class="material-symbols-outlined">arrow_back</span> Queue</a>
   </header>
 
-  <div class="ap-detail">
+  <div class="ap-detail reveal reveal-delay-1">
     <div>
       <!-- Summary -->
       <div class="ap-panel">

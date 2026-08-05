@@ -52,6 +52,12 @@
 .bi-panel {
   background: var(--surface-card); border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.bi-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 .bi-panel--secondary { opacity: 0.85; }
 .bi-panel-head {
@@ -148,10 +154,10 @@
   display: flex; align-items: center; justify-content: space-between;
   padding: 14px 16px; background: rgba(15, 23, 42, 0.25);
   border: 1px solid var(--border-soft); border-radius: var(--radius-sm);
-  transition: border-color 0.2s ease;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 :root[data-theme="light"] .bi-entity-card { background: rgba(241, 245, 249, 0.6); }
-.bi-entity-card:hover { border-color: var(--brand-primary); }
+.bi-entity-card:hover { border-color: rgba(139, 92, 246, 0.4); transform: translateY(-2px); box-shadow: var(--shadow-glow); }
 .bi-entity-name { font-weight: 600; font-size: 14px; color: var(--text-main); }
 
 /* ── Metadata bar ──────────────────────────────────────────────────────── */

@@ -4,12 +4,12 @@
 <link rel="stylesheet" href="{{ url_for('static', path='/platform/platform.css') }}?v={{ asset_version | default('1') }}" />
 
 <section class="pf">
-  <header class="pf-head">
-    <h1 class="pf-title">Activity Center</h1>
+  <header class="pf-head reveal">
+    <h1 class="pf-title">Activity <span class="gradient-text">Center</span></h1>
     <p class="pf-sub">A unified timeline of platform activity. Validation runs are shown today; workflow, report, and automation events join as their feeds connect.</p>
   </header>
 
-  <div class="pf-panel">
+  <div class="pf-panel reveal reveal-delay-1">
     {% if activity %}
     <div class="pf-timeline">
       {% for e in activity %}

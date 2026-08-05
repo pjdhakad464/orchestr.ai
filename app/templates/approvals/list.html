@@ -3,9 +3,9 @@
 {% block content %}
 <link rel="stylesheet" href="{{ url_for('static', path='/platform/approvals.css') }}?v={{ asset_version | default('1') }}" />
 <section class="ap">
-  <header class="ap-head">
+  <header class="ap-head reveal">
     <div>
-      <h1 class="ap-title">Approval Queue</h1>
+      <h1 class="ap-title">Approval <span class="gradient-text">Queue</span></h1>
       <p class="ap-sub">Every ticket is prepared by OrchestrAI and waits here for your review. Nothing is ingested into ListenFirst without your approval.</p>
     </div>
     <a class="ap-btn" href="/approvals/new"><span class="material-symbols-outlined">add</span> New ticket</a>
@@ -19,7 +19,7 @@
   {% endif %}
 
   {% if tickets %}
-  <div class="ap-list">
+  <div class="ap-list reveal reveal-delay-1">
     {% for t in tickets %}
     <a class="ap-row" href="/approvals/{{ t.id }}">
       <div class="ap-row-main">

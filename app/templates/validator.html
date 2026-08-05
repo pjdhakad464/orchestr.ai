@@ -3,11 +3,11 @@
 {% block title %}Workbook Sheet Validator{% endblock %}
 
 {% block content %}
-<div class="validator-single-container" style="max-width: 1080px; margin: 0 auto;">
+<div class="validator-single-container reveal" style="max-width: 1080px; margin: 0 auto;">
   {% include "_validator_panel.html" %}
 </div>
 
-<div class="results-workspaces-container" style="max-width: 1080px; margin: 24px auto 0 auto; display: flex; flex-direction: column; gap: 24px;">
+<div class="results-workspaces-container reveal reveal-delay-1" style="max-width: 1080px; margin: 24px auto 0 auto; display: flex; flex-direction: column; gap: 24px;">
   <section id="validation-workspace" class="workspace"></section>
 </div>
 {% endblock %}

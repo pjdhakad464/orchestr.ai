@@ -1,20 +1,24 @@
-/* ─── ORCHESTRAI UNIFIED DESIGN SYSTEM (DARK GLASSMORPHIC THEME) ─── */
+/* ─── ORCHESTRAI UNIFIED DESIGN SYSTEM (DARK PREMIUM THEME) ─── */
 
 :root {
-  /* Colors */
-  --bg-main: #0b0f19;
-  --bg-dark: #070a13;
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
+  /* Colors — aligned with the landing page's deeper, violet-biased palette */
+  --bg-main: #08060f;
+  --bg-dark: #06050c;
+  --bg-subtle: #0d0a18;
+  --text-main: #f4f2fb;
+  --text-muted: #b8b3c9;
   --border-soft: rgba(255, 255, 255, 0.08);
   --border-focus: #8b5cf6;
-  --surface-card: rgba(15, 23, 42, 0.7);
-  
+  --surface-card: rgba(255, 255, 255, 0.03);
+  --surface-card-hover: rgba(255, 255, 255, 0.05);
+
   /* Brand Accent */
   --brand-primary: #8b5cf6;
+  --brand-secondary: #a78bfa;
+  --brand-deep: #6d28d9;
   --brand-glow: rgba(139, 92, 246, 0.15);
-  --brand-gradient: linear-gradient(135deg, #8b5cf6 0%, #4f46e5 100%);
-  
+  --brand-gradient: linear-gradient(135deg, #a78bfa 0%, #7c3aed 100%);
+
   /* Alerts & Badges */
   --color-success: #10b981;
   --bg-success: rgba(16, 185, 129, 0.1);
@@ -22,21 +26,23 @@
   --bg-warning: rgba(245, 158, 11, 0.1);
   --color-danger: #ef4444;
   --bg-danger: rgba(239, 68, 68, 0.1);
-  
+
   /* Typography */
   --font-heading: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  
+
   /* Shadows & Radius */
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.1);
   --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
-  --shadow-premium: 0 15px 35px -10px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(139, 92, 246, 0.05);
-  
-  /* Transitions */
-  --transition-smooth: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-premium: 0 30px 80px -30px rgba(124, 58, 237, 0.35);
+  --shadow-glow: 0 8px 32px -8px rgba(139, 92, 246, 0.2);
+
+  /* Motion — matched to landing ease curve */
+  --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: all 0.3s var(--ease-premium);
 }
 
 /* ─── RESET & ROOT STYLES ─── */
@@ -51,7 +57,8 @@ body {
   font-family: var(--font-body);
   min-height: 100vh;
   overflow-x: hidden;
-  line-height: 1.5;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 /* Custom Scrollbars */
@@ -75,7 +82,26 @@ body {
   max-width: 1440px;
   margin: 0 auto;
   padding: 32px 32px 64px 32px;
-  animation: shellFadeIn 0.5s ease-out;
+  position: relative;
+}
+
+.page-shell::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 900px;
+  height: 500px;
+  background: radial-gradient(60% 60% at 50% 0%, rgba(124, 58, 237, 0.18) 0%, rgba(124, 58, 237, 0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.page-shell > * {
+  position: relative;
+  z-index: 1;
 }
 
 .panel {
@@ -87,12 +113,13 @@ body {
   box-shadow: var(--shadow-premium);
   padding: 28px;
   margin-bottom: 28px;
-  transition: var(--transition-smooth);
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .panel:hover {
-  border-color: rgba(139, 92, 246, 0.25);
-  box-shadow: 0 8px 32px 0 rgba(139, 92, 246, 0.08);
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 
 /* ─── 3D HERO SECTION ─── */
@@ -103,8 +130,8 @@ body {
   align-items: center;
   margin-bottom: 32px;
   background: var(--surface-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-premium);
@@ -414,8 +441,9 @@ button:active,
 }
 
 .task-card:hover {
-  border-color: rgba(139, 92, 246, 0.2);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 
 .task-header {
@@ -477,9 +505,9 @@ button:active,
 }
 
 .kpi-card:hover {
-  transform: translateY(-2px);
-  border-color: rgba(139, 92, 246, 0.15);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 
 .kpi-title {
@@ -781,6 +809,33 @@ button:active,
   }
 }
 
+/* ─── SCROLL REVEAL (matching the landing page pattern) ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s var(--ease-premium), transform 0.7s var(--ease-premium);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+
+/* ─── GRADIENT TEXT UTILITY ─── */
+.gradient-text {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .panel:hover { transform: none; }
+}
+
 /* ─── RESPONSIVENESS ─── */
 @media (max-width: 1200px) {
   .hero-split-container {
@@ -823,13 +878,13 @@ button:active,
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: rgba(15, 23, 42, 0.8) !important;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: rgba(8, 6, 15, 0.7) !important;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid var(--border-soft);
   padding: 16px 40px;
   box-shadow: 0 4px 30px rgba(139, 92, 246, 0.05);
-  transition: all 0.3s ease;
+  transition: all 0.3s var(--ease-premium);
 }
 
 .suite-navbar-brand {
@@ -1006,16 +1061,27 @@ button:active,
    on <html data-theme="..."> by the inline no-flash script + theme.js.
    ============================================================================ */
 :root[data-theme="light"] {
-  --bg-main: #f6f7fb;
-  --bg-dark: #eceef5;
-  --text-main: #0f172a;
-  --text-muted: #55617a;
-  --border-soft: rgba(15, 23, 42, 0.10);
-  --surface-card: rgba(255, 255, 255, 0.92);
+  --bg-main: #f7f6fb;
+  --bg-dark: #efeefb;
+  --bg-subtle: #efeefb;
+  --text-main: #14101f;
+  --text-muted: #4b4761;
+  --border-soft: rgba(15, 16, 31, 0.10);
+  --surface-card: rgba(255, 255, 255, 0.72);
+  --surface-card-hover: rgba(255, 255, 255, 0.85);
   --brand-glow: rgba(139, 92, 246, 0.12);
   --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.06);
   --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -1px rgba(15, 23, 42, 0.05);
-  --shadow-premium: 0 15px 35px -12px rgba(15, 23, 42, 0.18), 0 1px 3px rgba(139, 92, 246, 0.06);
+  --shadow-premium: 0 30px 80px -34px rgba(124, 58, 237, 0.28);
+  --shadow-glow: 0 8px 32px -8px rgba(139, 92, 246, 0.15);
+}
+
+:root[data-theme="light"] .suite-navbar {
+  background: rgba(247, 246, 251, 0.75) !important;
+}
+
+:root[data-theme="light"] .page-shell::before {
+  background: radial-gradient(60% 60% at 50% 0%, rgba(124, 58, 237, 0.12) 0%, rgba(124, 58, 237, 0) 70%);
 }
 
 /* Theme toggle button (shared, both shells) */

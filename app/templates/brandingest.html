@@ -4,18 +4,18 @@
 <link rel="stylesheet" href="{{ url_for('static', path='/brandingest/brandingest.css') }}?v={{ asset_version | default('1') }}" />
 
 <section class="bi">
-  <header class="bi-head">
+  <header class="bi-head reveal">
     <div>
       <h1 class="bi-title">
         <span class="material-symbols-outlined bi-title-icon">auto_awesome</span>
-        BrandIngest AI Builder
+        BrandIngest <span class="gradient-text">AI Builder</span>
       </h1>
       <p class="bi-sub">Extract entities from a ticket, research each one, and generate a QA-ready 41-column BrandIngest workbook. Nothing is ingested without your approval.</p>
     </div>
   </header>
 
   <!-- Wizard steps indicator -->
-  <nav class="bi-steps" aria-label="Wizard progress">
+  <nav class="bi-steps reveal reveal-delay-1" aria-label="Wizard progress">
     <div class="bi-step is-active" data-step="1">
       <span class="bi-step-num">1</span>
       <span class="bi-step-label">Input</span>
@@ -43,7 +43,7 @@
   </nav>
 
   <!-- Step 1: Input -->
-  <div class="bi-workspace" id="bi-workspace">
+  <div class="bi-workspace reveal reveal-delay-2" id="bi-workspace">
     <div class="bi-panel">
       <div class="bi-panel-head">
         <h2 class="bi-panel-title">

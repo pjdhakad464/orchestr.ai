@@ -16,6 +16,12 @@
 .pf-kpi {
   background: var(--surface-card); border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg); padding: 20px;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.pf-kpi:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 .pf-kpi-k { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; color: var(--text-muted); }
 .pf-kpi-v { font-family: var(--font-heading); font-weight: 700; font-size: 30px; color: var(--text-main); margin-top: 6px; font-variant-numeric: tabular-nums; }
@@ -26,6 +32,12 @@
 .pf-panel {
   background: var(--surface-card); border: 1px solid var(--border-soft);
   border-radius: var(--radius-lg); padding: 22px;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.pf-panel:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 92, 246, 0.4);
+  box-shadow: var(--shadow-glow);
 }
 .pf-panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
 .pf-panel-title { font-family: var(--font-heading); font-weight: 700; font-size: 15px; color: var(--text-main); margin: 0; display: flex; align-items: center; gap: 8px; }
@@ -51,6 +63,11 @@
 .pf-ph {
   background: var(--surface-card); border: 1px dashed var(--border-soft);
   border-radius: var(--radius-lg); padding: 18px;
+  transition: transform 0.5s var(--ease-premium), border-color 0.3s ease;
+}
+.pf-ph:hover {
+  transform: translateY(-2px);
+  border-color: rgba(139, 92, 246, 0.3);
 }
 .pf-ph-title { display: flex; align-items: center; gap: 8px; font-family: var(--font-heading); font-weight: 600; font-size: 14px; color: var(--text-main); }
 .pf-ph-title .material-symbols-outlined { font-size: 18px; color: var(--text-muted); }
@@ -83,4 +100,7 @@
 }
 @media (max-width: 560px) {
   .pf-kpis, .pf-placeholders { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-kpi:hover, .pf-panel:hover, .pf-ph:hover { transform: none; }
 }

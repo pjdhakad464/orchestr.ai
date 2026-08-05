@@ -4,7 +4,7 @@
 <link rel="stylesheet" href="{{ url_for('static', path='/platform/docs.css') }}?v={{ asset_version | default('1') }}" />
 
 <section class="docs">
-  <aside class="docs-nav" aria-label="Documentation sections">
+  <aside class="docs-nav reveal" aria-label="Documentation sections">
     <div class="docs-nav-title">Documentation</div>
     {% for s in sections %}
     <a href="#{{ s.id }}" class="docs-nav-link"><span class="material-symbols-outlined">{{ s.icon }}</span>{{ s.title }}</a>
@@ -12,13 +12,13 @@
   </aside>
 
   <div class="docs-body">
-    <header class="docs-head">
-      <h1 class="docs-title">OrchestrAI Documentation</h1>
+    <header class="docs-head reveal">
+      <h1 class="docs-title">OrchestrAI <span class="gradient-text">Documentation</span></h1>
       <p class="docs-sub">How the platform is built and how to use it. Press <kbd>⌘K</kbd> anywhere to jump between tools.</p>
     </header>
 
     {% for s in sections %}
-    <section class="docs-section" id="{{ s.id }}">
+    <section class="docs-section reveal" id="{{ s.id }}">
       <h2 class="docs-h2"><span class="material-symbols-outlined">{{ s.icon }}</span>{{ s.title }}</h2>
       {% for b in s.blocks %}
       <h3 class="docs-h3">{{ b.h }}</h3>

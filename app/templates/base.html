@@ -92,21 +92,43 @@
     <!-- Active Navbar Highlight Script -->
     <script>
       (function() {
-        const path = window.location.pathname;
-        document.querySelectorAll('.suite-navbar-link').forEach(link => {
+        var path = window.location.pathname;
+        document.querySelectorAll('.suite-navbar-link').forEach(function (link) {
           link.classList.remove('active');
         });
-        if (path.startsWith('/calendar')) {
-          document.querySelectorAll('.suite-navbar-link[href="/calendar/"]').forEach(el => el.classList.add('active'));
-        } else if (path.startsWith('/imdb')) {
-          document.querySelectorAll('.suite-navbar-link[href="/imdb/"]').forEach(el => el.classList.add('active'));
-        } else if (path.startsWith('/title-lookup')) {
-          document.querySelectorAll('.suite-navbar-link[href="/title-lookup/"]').forEach(el => el.classList.add('active'));
-        } else if (path.startsWith('/brandingest')) {
-          document.querySelectorAll('.suite-navbar-link[href="/brandingest"]').forEach(el => el.classList.add('active'));
-        } else {
-          document.querySelectorAll('.suite-navbar-link[href="/excel-validator"]').forEach(el => el.classList.add('active'));
+        var map = [
+          ['/dashboard', '/dashboard'],
+          ['/excel-validator', '/excel-validator'],
+          ['/approvals', '/approvals'],
+          ['/activity', '/activity'],
+          ['/calendar', '/calendar/'],
+          ['/imdb', '/imdb/'],
+          ['/title-lookup', '/title-lookup/'],
+          ['/brandingest', '/brandingest'],
+          ['/tools', '/tools'],
+          ['/guide', '/guide']
+        ];
+        for (var i = 0; i < map.length; i++) {
+          if (path.startsWith(map[i][0])) {
+            document.querySelectorAll('.suite-navbar-link[href="' + map[i][1] + '"]').forEach(function (el) { el.classList.add('active'); });
+            return;
+          }
         }
+      })();
+    </script>
+    <!-- Scroll Reveal Observer (matching landing page pattern) -->
+    <script>
+      (function () {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
       })();
     </script>
     <!-- Three.js and WebGL Script -->

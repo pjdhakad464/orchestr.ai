@@ -31,7 +31,7 @@
   background: var(--surface-card); border: 1px solid var(--border-soft);
   text-decoration: none; transition: var(--transition-smooth);
 }
-.ap-row:hover { border-color: var(--brand-primary); transform: translateY(-2px); }
+.ap-row:hover { border-color: rgba(139, 92, 246, 0.4); transform: translateY(-4px); box-shadow: var(--shadow-glow); }
 .ap-row:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-glow); }
 .ap-row-main { min-width: 0; }
 .ap-row-subj { color: var(--text-main); font-weight: 600; font-size: 15px; }
@@ -49,7 +49,8 @@
 
 /* Detail layout */
 .ap-detail { display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px; align-items: start; }
-.ap-panel { background: var(--surface-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 20px; }
+.ap-panel { background: var(--surface-card); border: 1px solid var(--border-soft); border-radius: var(--radius-lg); padding: 22px; margin-bottom: 20px; transition: transform 0.5s var(--ease-premium), border-color 0.3s ease, box-shadow 0.3s ease; }
+.ap-panel:hover { transform: translateY(-4px); border-color: rgba(139, 92, 246, 0.4); box-shadow: var(--shadow-glow); }
 .ap-panel h2 { font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-main); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
 .ap-panel h2 .material-symbols-outlined { font-size: 18px; color: var(--brand-primary); }
 .ap-kv { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 14px; }
