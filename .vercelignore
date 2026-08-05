@@ -1,4 +1,4 @@
-data/
+/data/
 validated_runs/
 .venv/
 venv/
