@@ -4,9 +4,12 @@ import csv
 import io
 import re
 import uuid
+from datetime import UTC, datetime
+from functools import partial
 from pathlib import Path
 from typing import Annotated
 
+from anyio import to_thread
 from fastapi import APIRouter, File, Form, Request, UploadFile
 from fastapi.responses import HTMLResponse, JSONResponse, StreamingResponse
 from fastapi.templating import Jinja2Templates
@@ -14,7 +17,16 @@ from openpyxl import Workbook, load_workbook
 
 from app.cache import TTLCache
 from imdb_lookup_app.config import settings
-from imdb_lookup_app.models import DownloadArtifact, LookupBatchResult, LookupRequest, LookupRow
+from imdb_lookup_app.models import (
+    BdrExportRequest,
+    BdrResolveRequest,
+    BdrResolveResponse,
+    DownloadArtifact,
+    LookupBatchResult,
+    LookupRequest,
+    LookupRow,
+)
+from imdb_lookup_app.services.bdr_imdb_audit import BdrImdbAuditService, build_audit_workbook
 from imdb_lookup_app.services.lookup import ImdbLookupService, ImdbLookupServiceError
 
 
@@ -23,6 +35,7 @@ templates = Jinja2Templates(directory=str(BASE_DIR / "templates"))
 router = APIRouter()
 cache = TTLCache(settings.imdb_lookup_export_ttl_seconds)
 lookup_service = ImdbLookupService()
+bdr_audit_service = BdrImdbAuditService()
 
 MODE_OPTIONS = [
     ("auto", "Auto detect"),
@@ -407,3 +420,152 @@ async def download_export(export_id: str, fmt: str):
             headers={"Content-Disposition": f'attachment; filename="{artifact.filename_base}.xlsx"'},
         )
     return HTMLResponse("Unsupported export format.", status_code=400)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# BDR IMDb Audit endpoints
+#
+# Deliberately split into three stateless calls. A Vercel function is capped at
+# 10 s (hobby) / 60 s (pro), which a 200-row BDR would blow through if parse,
+# resolve and export happened in one request. So: parsing is instant, the
+# browser walks the rows in small chunks through /bdr-audit/resolve, and the
+# export is a single round-trip that returns bytes. Nothing is kept server-side
+# between calls, because the in-memory TTLCache above does not survive across
+# serverless invocations.
+# ─────────────────────────────────────────────────────────────────────────────
+
+# Sanity cap on the upload. A real BDR is well under this; anything larger is a
+# mistake and we would rather reject it than spend function time on it.
+BDR_MAX_UPLOAD_BYTES = 25 * 1024 * 1024
+
+# Hard cap per resolve chunk. Each row can make up to 6 outbound HTTP calls, so
+# 25 rows is the largest chunk that reliably finishes inside the function
+# timeout. The browser is expected to page through the rows.
+BDR_MAX_RESOLVE_ROWS = 25
+
+# Column letters only exist in a real workbook, so this mode is xlsx/xlsm only.
+BDR_WORKBOOK_SUFFIXES = (".xlsx", ".xlsm")
+
+
+@router.post("/bdr-audit/parse")
+async def bdr_audit_parse(
+    bdr_file: UploadFile | None = File(None),
+    sheet_name: Annotated[str | None, Form()] = None,
+    title_column: Annotated[str, Form()] = "B",
+    imdb_column: Annotated[str, Form()] = "AI",
+    header_rows: Annotated[int, Form()] = 1,
+) -> JSONResponse:
+    """Read the BDR workbook and return the raw title / IMDb pairs. No network."""
+    uploaded_filename = Path(bdr_file.filename or "").name if bdr_file else ""
+    if not uploaded_filename:
+        return JSONResponse(
+            status_code=400,
+            content={"detail": "Choose a BDR workbook (.xlsx or .xlsm) to upload."},
+        )
+
+    suffix = Path(uploaded_filename).suffix.casefold()
+    if suffix not in BDR_WORKBOOK_SUFFIXES:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "detail": (
+                    "This mode reads specific column letters (for example B and AI), and a .csv "
+                    "file has no column letters, so an .xlsx or .xlsm workbook is required."
+                )
+            },
+        )
+
+    try:
+        file_bytes = await bdr_file.read()
+        if not file_bytes:
+            raise ImdbLookupServiceError("The uploaded workbook is empty.")
+        if len(file_bytes) > BDR_MAX_UPLOAD_BYTES:
+            raise ImdbLookupServiceError(
+                f"The workbook is {len(file_bytes) / (1024 * 1024):.1f} MB, above the 25 MB limit. "
+                "Upload just the BDR sheet."
+            )
+
+        result = bdr_audit_service.parse_workbook(
+            file_bytes,
+            sheet_name=(sheet_name or "").strip(),
+            title_column=(title_column or "B").strip(),
+            imdb_column=(imdb_column or "AI").strip(),
+            header_rows=header_rows,
+        )
+    except ImdbLookupServiceError as exc:
+        return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+    return JSONResponse(result.model_dump())
+
+
+@router.post("/bdr-audit/resolve")
+async def bdr_audit_resolve(payload: BdrResolveRequest) -> JSONResponse:
+    """Resolve one chunk of BDR rows. Chunked by the caller to beat the timeout."""
+    if not payload.rows:
+        return JSONResponse(
+            status_code=400,
+            content={"detail": "Send at least one row to resolve."},
+        )
+    if len(payload.rows) > BDR_MAX_RESOLVE_ROWS:
+        return JSONResponse(
+            status_code=400,
+            content={
+                "detail": (
+                    f"{len(payload.rows)} rows were sent but a single chunk is capped at "
+                    f"{BDR_MAX_RESOLVE_ROWS} rows so the request finishes inside the function "
+                    "timeout. Send smaller chunks."
+                )
+            },
+        )
+
+    try:
+        # resolve_rows does blocking httpx I/O, so it must not run on the event
+        # loop or it would stall every other request handled by this worker.
+        # resolve_rows returns a plain list[BdrAuditRow]; wrap it in the response
+        # model so the JSON shape stays {"rows": [...]} as the client expects.
+        resolved = await to_thread.run_sync(
+            partial(bdr_audit_service.resolve_rows, payload.rows, verify_current=payload.verify_current)
+        )
+        result = BdrResolveResponse(rows=resolved)
+    except ImdbLookupServiceError as exc:
+        return JSONResponse(status_code=400, content={"detail": str(exc)})
+    except Exception:  # noqa: BLE001 - one malformed row must not 500 the whole chunk
+        return JSONResponse(
+            status_code=400,
+            content={
+                "detail": (
+                    "The chunk could not be resolved. Retry with a smaller chunk; if it keeps "
+                    "failing, one of the rows in it is malformed."
+                )
+            },
+        )
+
+    return JSONResponse(result.model_dump())
+
+
+@router.post("/bdr-audit/export")
+async def bdr_audit_export(payload: BdrExportRequest):
+    """Turn the accumulated audit rows into the report workbook and return bytes.
+
+    Bytes are returned directly rather than stashed in the TTLCache and fetched
+    from /download/{export_id}: that cache lives in process memory and a second
+    serverless invocation would not see it.
+    """
+    if not payload.rows:
+        return JSONResponse(
+            status_code=400,
+            content={"detail": "There are no audited rows to export yet."},
+        )
+
+    try:
+        xlsx_bytes = build_audit_workbook(payload.rows, source_filename=payload.source_filename)
+    except ImdbLookupServiceError as exc:
+        return JSONResponse(status_code=400, content={"detail": str(exc)})
+
+    stem = Path(payload.source_filename or "").stem
+    name = f"{_slugify_filename(stem)}_imdb_audit_{datetime.now(UTC):%Y%m%d}"
+    return StreamingResponse(
+        io.BytesIO(xlsx_bytes),
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f'attachment; filename="{name}.xlsx"'},
+    )

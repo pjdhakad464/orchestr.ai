@@ -59,6 +59,702 @@
     </form>
   </section>
 
+  <!-- ───────────────────────────────────────────────────────────────────────
+       BDR IMDb Audit
+       Three stateless calls: /bdr-audit/parse (instant), /bdr-audit/resolve
+       (chunked by this browser so each request stays inside the serverless
+       function timeout), /bdr-audit/export (single round-trip, returns bytes).
+       All CSS below is scoped with a bdr- prefix so it cannot collide.
+       ─────────────────────────────────────────────────────────────────────── -->
+  <section class="panel bdr-panel">
+    <style>
+      /* Column inputs sit side by side on wide screens, stack on narrow ones. */
+      .bdr-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 20px;
+      }
+      /* The global stylesheet does not style number inputs, so match the others. */
+      .bdr-panel input[type="number"] {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-soft);
+        background: var(--bg-input);
+        font-family: var(--font-body);
+        font-size: 0.9rem;
+        color: var(--text-main);
+        outline: none;
+        transition: var(--transition-smooth);
+      }
+      .bdr-panel input[type="number"]:focus {
+        border-color: var(--border-focus);
+        box-shadow: 0 0 0 3px var(--brand-glow);
+      }
+      .bdr-checkbox-field {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .bdr-checkbox-field span {
+        font-size: 0.82rem;
+        color: var(--text-muted);
+        font-weight: 600;
+        line-height: 1.4;
+        text-transform: none;
+        letter-spacing: 0;
+      }
+      .bdr-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      /* The global `button` rule forces white text with !important, so the
+         secondary button has to re-assert its own colour the same way. */
+      .bdr-btn-secondary {
+        border: 1px solid var(--border-soft) !important;
+        background: var(--bg-main) !important;
+        color: var(--text-muted) !important;
+        box-shadow: none !important;
+      }
+      .bdr-btn-secondary:hover:not(:disabled) {
+        border-color: var(--brand-primary) !important;
+        color: var(--text-main) !important;
+      }
+      .bdr-panel button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+      }
+      .bdr-progress {
+        display: grid;
+        gap: 12px;
+        padding: 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-soft);
+        background: var(--surface-card);
+        box-shadow: var(--shadow-sm);
+        margin-top: 20px;
+      }
+      .bdr-progress-track {
+        position: relative;
+        overflow: hidden;
+        min-height: 8px;
+        border-radius: 999px;
+        background: var(--bg-dark);
+      }
+      .bdr-progress-fill {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: calc(var(--bdr-progress, 0) * 1%);
+        border-radius: inherit;
+        background: var(--brand-gradient);
+        transition: width 0.2s ease;
+      }
+      .bdr-progress-label {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        letter-spacing: 0.02em;
+      }
+      .bdr-chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .bdr-chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border-soft);
+        background: var(--bg-dark);
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        white-space: nowrap;
+      }
+      .bdr-chip b {
+        color: var(--text-main);
+        font-family: var(--font-mono);
+      }
+      .bdr-parse-summary {
+        margin-top: 20px;
+        display: grid;
+        gap: 10px;
+      }
+      .bdr-warning {
+        padding: 10px 14px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-warning);
+        background: var(--bg-warning);
+        color: var(--text-main);
+        font-size: 0.82rem;
+      }
+      .bdr-error {
+        margin-top: 20px;
+        padding: 14px 16px;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border-danger);
+        background: var(--bg-danger);
+        color: var(--color-danger);
+        font-size: 0.85rem;
+        font-weight: 600;
+      }
+      .bdr-note {
+        margin-top: 12px;
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+      .bdr-mono {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+      }
+      .bdr-reason {
+        max-width: 420px;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+      }
+      /* Verdict cell colours, matching the workbook's own language. */
+      .bdr-verdict {
+        display: inline-flex;
+        align-items: center;
+        min-height: 24px;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        white-space: nowrap;
+        border: 1px solid transparent;
+      }
+      .bdr-verdict.bdr-green {
+        color: var(--color-success);
+        background: var(--bg-success);
+        border-color: var(--border-success);
+      }
+      .bdr-verdict.bdr-red {
+        color: var(--color-danger);
+        background: var(--bg-danger);
+        border-color: var(--border-danger);
+      }
+      .bdr-verdict.bdr-amber {
+        color: var(--color-warning);
+        background: var(--bg-warning);
+        border-color: var(--border-warning);
+      }
+      .bdr-verdict.bdr-grey {
+        color: var(--text-muted);
+        background: var(--bg-dark);
+        border-color: var(--border-soft);
+      }
+      .bdr-verdict.bdr-plain {
+        color: var(--text-main);
+        background: transparent;
+        border-color: var(--border-soft);
+      }
+      /* The display:grid rules above out-rank the UA's [hidden] rule, so the
+         hidden attribute needs re-asserting - scoped to this panel only. */
+      .bdr-panel [hidden] {
+        display: none !important;
+      }
+    </style>
+
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">
+          <span class="material-symbols-outlined" style="font-size: 14px;">fact_check</span>
+          BDR Audit
+        </p>
+        <h2>BDR IMDb Audit</h2>
+      </div>
+      <p class="section-note">
+        Upload a Brand Definition Report, point at the title and IMDb columns, and get back a workbook
+        showing the BDR title, the title with the DAR suffix removed, the existing IMDb value, and the
+        IMDb identifier the resolver found. Nothing is written unless the match is confident.
+      </p>
+    </div>
+
+    <form class="tool-form" id="bdr-form" autocomplete="off">
+      <label class="field field-wide">
+        <span>BDR workbook (.xlsx or .xlsm)</span>
+        <input type="file" id="bdr-file" name="bdr_file" accept=".xlsx,.xlsm" />
+      </label>
+
+      <div class="bdr-grid">
+        <label class="field">
+          <span>Sheet name (optional)</span>
+          <input type="text" id="bdr-sheet-name" name="sheet_name" placeholder="active sheet" />
+        </label>
+        <label class="field">
+          <span>Title column</span>
+          <input type="text" id="bdr-title-column" name="title_column" value="B" placeholder="B" />
+        </label>
+        <label class="field">
+          <span>IMDb column</span>
+          <input type="text" id="bdr-imdb-column" name="imdb_column" value="AI" placeholder="AI" />
+        </label>
+        <label class="field">
+          <span>Header rows</span>
+          <input type="number" id="bdr-header-rows" name="header_rows" value="1" min="0" step="1" />
+        </label>
+      </div>
+
+      <label class="field field-wide bdr-checkbox-field">
+        <input type="checkbox" class="custom-checkbox" id="bdr-verify-current" name="verify_current" checked />
+        <span>Verify the existing IMDb id &mdash; look up what the id already in the BDR actually points to, so a mismatch shows both titles side by side.</span>
+      </label>
+
+      <div class="bdr-actions">
+        <button type="submit" id="bdr-analyze">Analyze BDR</button>
+        <button type="button" class="bdr-btn-secondary" id="bdr-download" disabled>Download Audit Workbook</button>
+        <button type="button" class="bdr-btn-secondary" id="bdr-retry" hidden>Retry Remaining</button>
+      </div>
+    </form>
+
+    <div class="bdr-parse-summary" id="bdr-parse-summary" hidden>
+      <div class="bdr-chips" id="bdr-parse-chips"></div>
+      <div id="bdr-parse-warnings"></div>
+    </div>
+
+    <div class="bdr-progress" id="bdr-progress" hidden>
+      <div class="bdr-progress-label" id="bdr-progress-label">Row 0 of 0</div>
+      <div class="bdr-progress-track">
+        <div class="bdr-progress-fill" id="bdr-progress-fill"></div>
+      </div>
+      <div class="bdr-chips" id="bdr-tally"></div>
+    </div>
+
+    <div class="bdr-error" id="bdr-error" hidden></div>
+
+    <div class="table-shell" id="bdr-results-shell" hidden>
+      <table class="results-table" id="bdr-results-table">
+        <thead>
+          <tr>
+            <th>Row</th>
+            <th>Title (BDR)</th>
+            <th>Title Without DAR</th>
+            <th>Current IMDb</th>
+            <th>IMDb Found</th>
+            <th>Verdict</th>
+            <th>Confidence</th>
+            <th>Reason</th>
+          </tr>
+        </thead>
+        <tbody id="bdr-results-body"></tbody>
+      </table>
+    </div>
+    <p class="bdr-note" id="bdr-preview-note" hidden></p>
+
+    <script>
+      (function () {
+        "use strict";
+
+        // The app is mounted at /imdb on Vercel but at the root locally, and this
+        // page is reachable both with and without a trailing slash - which would
+        // resolve relative fetch URLs to two different places. So resolve the API
+        // base ONCE from the ASGI root_path and always prefix it explicitly.
+        const API_BASE = "{{ request.scope.get('root_path', '') }}";
+
+        // The resolve endpoint rejects more than 25 rows per call. Ten keeps each
+        // request comfortably inside the serverless timeout (10s hobby / 60s pro)
+        // even when every row costs several outbound OMDb/TMDB calls.
+        // 5 rows per request, sent sequentially. Measured cost is ~1.1 s/row on the
+        // API-only path used in production (no local IMDb index is deployable), so
+        // 5 rows lands near 6 s and stays inside a 10 s serverless function limit
+        // with headroom; 10 rows measured ~11 s and would time out on that plan.
+        const CHUNK_SIZE = 5;
+        // Never render thousands of rows into the DOM; the full set is in the download.
+        const PREVIEW_LIMIT = 200;
+
+        const TALLY_ORDER = [
+          ["MATCH", "Match"],
+          ["MISMATCH", "Mismatch"],
+          ["FILLED", "Filled"],
+          ["REVIEW", "Review"],
+          ["NOT_FOUND", "Not found"],
+        ];
+
+        // Mirror the workbook's colour language.
+        const VERDICT_CLASS = {
+          FILLED: "bdr-green",
+          MISMATCH: "bdr-red",
+          INVALID_CURRENT: "bdr-red",
+          REVIEW: "bdr-amber",
+          NOT_FOUND: "bdr-grey",
+          CURRENT_UNVERIFIED: "bdr-grey",
+          SKIPPED: "bdr-grey",
+          MATCH: "bdr-plain",
+        };
+
+        const form = document.getElementById("bdr-form");
+        const fileEl = document.getElementById("bdr-file");
+        const sheetEl = document.getElementById("bdr-sheet-name");
+        const titleColEl = document.getElementById("bdr-title-column");
+        const imdbColEl = document.getElementById("bdr-imdb-column");
+        const headerRowsEl = document.getElementById("bdr-header-rows");
+        const verifyEl = document.getElementById("bdr-verify-current");
+        const analyzeBtn = document.getElementById("bdr-analyze");
+        const downloadBtn = document.getElementById("bdr-download");
+        const retryBtn = document.getElementById("bdr-retry");
+        const parseSummaryEl = document.getElementById("bdr-parse-summary");
+        const parseChipsEl = document.getElementById("bdr-parse-chips");
+        const parseWarningsEl = document.getElementById("bdr-parse-warnings");
+        const progressEl = document.getElementById("bdr-progress");
+        const progressLabelEl = document.getElementById("bdr-progress-label");
+        const progressFillEl = document.getElementById("bdr-progress-fill");
+        const tallyEl = document.getElementById("bdr-tally");
+        const errorEl = document.getElementById("bdr-error");
+        const resultsShellEl = document.getElementById("bdr-results-shell");
+        const resultsBodyEl = document.getElementById("bdr-results-body");
+        const previewNoteEl = document.getElementById("bdr-preview-note");
+
+        const state = {
+          inputRows: [],      // BdrInputRow objects returned by /bdr-audit/parse
+          auditRows: [],      // BdrAuditRow objects accumulated across every chunk
+          nextIndex: 0,       // resume point, so "Retry Remaining" never re-does work
+          sourceFilename: "",
+          rendered: 0,
+          running: false,
+        };
+
+        // ── Small DOM helpers. Workbook content is untrusted spreadsheet input, so
+        // every value is written with textContent and never with innerHTML. ──
+
+        function el(tag, className, text) {
+          const node = document.createElement(tag);
+          if (className) {
+            node.className = className;
+          }
+          if (text !== undefined && text !== null) {
+            node.textContent = String(text);
+          }
+          return node;
+        }
+
+        function chip(label, value) {
+          const node = el("span", "bdr-chip", label + " ");
+          node.appendChild(el("b", null, value));
+          return node;
+        }
+
+        function clear(node) {
+          while (node.firstChild) {
+            node.removeChild(node.firstChild);
+          }
+        }
+
+        function showError(message) {
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        }
+
+        function hideError() {
+          errorEl.textContent = "";
+          errorEl.hidden = true;
+        }
+
+        function setRunning(running) {
+          state.running = running;
+          analyzeBtn.disabled = running;
+          analyzeBtn.textContent = running ? "Analyzing..." : "Analyze BDR";
+          if (running) {
+            downloadBtn.disabled = true;
+            retryBtn.hidden = true;
+          }
+        }
+
+        // ── Networking ──
+
+        async function readBody(response) {
+          try {
+            return await response.json();
+          } catch (err) {
+            return null;
+          }
+        }
+
+        // The endpoints never return HTTP 200 with an error payload, so a non-OK
+        // status is the only failure path. Surface the `detail` string verbatim.
+        function failure(response, body) {
+          if (body && typeof body.detail === "string" && body.detail) {
+            return new Error(body.detail);
+          }
+          return new Error("Request failed with status " + response.status + ".");
+        }
+
+        async function postJson(path, payload) {
+          const response = await fetch(API_BASE + path, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+          const body = await readBody(response);
+          if (!response.ok) {
+            throw failure(response, body);
+          }
+          return body || {};
+        }
+
+        // ── Stage 1: parse the workbook (no lookups yet) ──
+
+        async function parseWorkbook() {
+          const file = fileEl.files && fileEl.files[0];
+          if (!file) {
+            throw new Error("Choose a BDR workbook (.xlsx or .xlsm) first.");
+          }
+          const payload = new FormData();
+          payload.append("bdr_file", file);
+          payload.append("sheet_name", sheetEl.value.trim());
+          payload.append("title_column", titleColEl.value.trim() || "B");
+          payload.append("imdb_column", imdbColEl.value.trim() || "AI");
+          payload.append("header_rows", headerRowsEl.value || "1");
+
+          const response = await fetch(API_BASE + "/bdr-audit/parse", {
+            method: "POST",
+            body: payload,
+          });
+          const body = await readBody(response);
+          if (!response.ok) {
+            throw failure(response, body);
+          }
+          state.sourceFilename = file.name;
+          return body || {};
+        }
+
+        // Show which columns were actually read BEFORE any lookup runs, so the
+        // analyst can confirm the mapping rather than discover it afterwards.
+        function renderParseSummary(result) {
+          clear(parseChipsEl);
+          clear(parseWarningsEl);
+          parseChipsEl.appendChild(chip("Sheet", result.sheet_name || "(active)"));
+          parseChipsEl.appendChild(
+            chip("Title column " + (result.title_column || "?"), result.title_header || "(no header)")
+          );
+          parseChipsEl.appendChild(
+            chip("IMDb column " + (result.imdb_column || "?"), result.imdb_header || "(no header)")
+          );
+          parseChipsEl.appendChild(chip("Rows to audit", result.total_rows || 0));
+          parseChipsEl.appendChild(chip("Blank titles skipped", result.skipped_blank_titles || 0));
+
+          const warnings = Array.isArray(result.warnings) ? result.warnings : [];
+          warnings.forEach(function (warning) {
+            parseWarningsEl.appendChild(el("div", "bdr-warning", warning));
+          });
+          parseSummaryEl.hidden = false;
+        }
+
+        // ── Stage 2: resolve in sequential chunks ──
+
+        function updateProgress() {
+          const total = state.inputRows.length;
+          const done = state.auditRows.length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          progressFillEl.style.setProperty("--bdr-progress", String(pct));
+          progressLabelEl.textContent = "Row " + done + " of " + total + " (" + pct + "%)";
+          progressEl.hidden = false;
+        }
+
+        function updateTally() {
+          const counts = Object.create(null);
+          state.auditRows.forEach(function (row) {
+            const verdict = row && row.verdict ? String(row.verdict) : "SKIPPED";
+            counts[verdict] = (counts[verdict] || 0) + 1;
+          });
+          clear(tallyEl);
+          TALLY_ORDER.forEach(function (entry) {
+            tallyEl.appendChild(chip(entry[1], counts[entry[0]] || 0));
+          });
+        }
+
+        function appendPreview(rows) {
+          rows.forEach(function (row) {
+            if (state.rendered >= PREVIEW_LIMIT) {
+              return;
+            }
+            const tr = document.createElement("tr");
+            tr.appendChild(el("td", "bdr-mono", row.row_number || ""));
+            tr.appendChild(el("td", null, row.title_in_bdr || ""));
+            tr.appendChild(el("td", null, row.title_without_dar || ""));
+            tr.appendChild(el("td", "bdr-mono", row.current_imdb || ""));
+            tr.appendChild(el("td", "bdr-mono", row.found_imdb_id || ""));
+
+            const verdict = row.verdict ? String(row.verdict) : "SKIPPED";
+            const verdictCell = document.createElement("td");
+            const badgeClass = "bdr-verdict " + (VERDICT_CLASS[verdict] || "bdr-grey");
+            verdictCell.appendChild(el("span", badgeClass, verdict.replace(/_/g, " ")));
+            tr.appendChild(verdictCell);
+
+            const confidence = typeof row.confidence === "number" ? row.confidence : 0;
+            const band = row.confidence_band ? String(row.confidence_band) : "";
+            tr.appendChild(el("td", "bdr-mono", confidence + (band ? " / " + band : "")));
+            tr.appendChild(el("td", "bdr-reason", row.reason || ""));
+
+            resultsBodyEl.appendChild(tr);
+            state.rendered += 1;
+          });
+
+          resultsShellEl.hidden = state.rendered === 0;
+          if (state.auditRows.length > PREVIEW_LIMIT) {
+            previewNoteEl.textContent =
+              "Showing the first " + PREVIEW_LIMIT + " of " + state.auditRows.length +
+              " audited rows. The complete set is in the downloaded workbook.";
+            previewNoteEl.hidden = false;
+          } else {
+            previewNoteEl.hidden = true;
+          }
+        }
+
+        // Chunks are sent one at a time, never in parallel: it keeps every request
+        // inside the function timeout and avoids tripping OMDb/TMDB rate limits.
+        async function resolveRemaining() {
+          setRunning(true);
+          hideError();
+          try {
+            while (state.nextIndex < state.inputRows.length) {
+              const chunk = state.inputRows.slice(state.nextIndex, state.nextIndex + CHUNK_SIZE);
+              let body;
+              try {
+                body = await postJson("/bdr-audit/resolve", {
+                  rows: chunk,
+                  verify_current: verifyEl.checked,
+                });
+              } catch (err) {
+                // Keep everything already gathered and offer to resume, rather
+                // than discarding a run that may have cost hundreds of lookups.
+                const remaining = state.inputRows.length - state.nextIndex;
+                showError(
+                  err.message + " Stopped at row " + (state.nextIndex + 1) + "; " +
+                  remaining + " row(s) still to resolve."
+                );
+                retryBtn.hidden = false;
+                retryBtn.textContent = "Retry Remaining (" + remaining + ")";
+                downloadBtn.disabled = state.auditRows.length === 0;
+                return;
+              }
+
+              const returned = Array.isArray(body.rows) ? body.rows : [];
+              state.auditRows = state.auditRows.concat(returned);
+              state.nextIndex += chunk.length;
+              updateProgress();
+              updateTally();
+              appendPreview(returned);
+            }
+            retryBtn.hidden = true;
+            downloadBtn.disabled = state.auditRows.length === 0;
+          } finally {
+            setRunning(false);
+            if (state.nextIndex >= state.inputRows.length) {
+              downloadBtn.disabled = state.auditRows.length === 0;
+            }
+          }
+        }
+
+        // ── Stage 3: export ──
+
+        function exportFilename() {
+          const base = (state.sourceFilename || "bdr").replace(/\.(xlsx|xlsm)$/i, "");
+          return base + " - IMDb Audit.xlsx";
+        }
+
+        async function downloadWorkbook() {
+          hideError();
+          downloadBtn.disabled = true;
+          const previousLabel = downloadBtn.textContent;
+          downloadBtn.textContent = "Preparing...";
+          let objectUrl = "";
+          try {
+            const response = await fetch(API_BASE + "/bdr-audit/export", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                rows: state.auditRows,
+                source_filename: state.sourceFilename,
+              }),
+            });
+            if (!response.ok) {
+              throw failure(response, await readBody(response));
+            }
+            const blob = await response.blob();
+            objectUrl = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = exportFilename();
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+          } catch (err) {
+            showError(err.message);
+          } finally {
+            if (objectUrl) {
+              URL.revokeObjectURL(objectUrl);
+            }
+            downloadBtn.textContent = previousLabel;
+            downloadBtn.disabled = state.auditRows.length === 0;
+          }
+        }
+
+        // ── Wiring ──
+
+        form.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          if (state.running) {
+            return;
+          }
+          hideError();
+
+          // A fresh analysis resets every accumulator, including the preview table.
+          state.inputRows = [];
+          state.auditRows = [];
+          state.nextIndex = 0;
+          state.rendered = 0;
+          clear(resultsBodyEl);
+          resultsShellEl.hidden = true;
+          previewNoteEl.hidden = true;
+          progressEl.hidden = true;
+          parseSummaryEl.hidden = true;
+          downloadBtn.disabled = true;
+          retryBtn.hidden = true;
+
+          setRunning(true);
+          let parsed;
+          try {
+            parsed = await parseWorkbook();
+          } catch (err) {
+            showError(err.message);
+            setRunning(false);
+            return;
+          }
+          setRunning(false);
+
+          renderParseSummary(parsed);
+          state.inputRows = Array.isArray(parsed.rows) ? parsed.rows : [];
+          if (state.inputRows.length === 0) {
+            showError("No rows with a title were found in that column. Check the title column letter.");
+            return;
+          }
+          updateProgress();
+          updateTally();
+          await resolveRemaining();
+        });
+
+        retryBtn.addEventListener("click", function () {
+          if (!state.running) {
+            resolveRemaining();
+          }
+        });
+
+        downloadBtn.addEventListener("click", function () {
+          if (state.auditRows.length > 0) {
+            downloadWorkbook();
+          }
+        });
+      })();
+    </script>
+  </section>
+
   <section class="panel api-panel">
     <div class="section-heading">
       <div>
